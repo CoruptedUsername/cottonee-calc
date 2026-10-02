@@ -16967,6 +16967,12 @@ const BCD: {[name: string]: SpeciesData} = {
     abilities: {0: 'Filter'},
     weightkg: 66.6,
   },
+  Dionalces: {
+    bs: {hp: 82, at: 80, df: 105, sa: 40, sd: 105, sp: 95},
+    types: ['Grass', 'Steel'],
+    abilities: {0: 'Guts'},
+    weightkg: 900,
+  },
   Drug: {
     bs: {hp: 70, at: 90, df: 60, sa: 90, sd: 60, sp: 130},
     types: ['Dragon', 'Bug'],
@@ -16979,6 +16985,12 @@ const BCD: {[name: string]: SpeciesData} = {
     abilities: {0: 'Merciless'},
     weightkg: 88.8,
   },
+  Ferrignalx: {
+    bs: {hp: 85, at: 85, df: 95, sa: 40, sd: 85, sp: 25},
+    types: ['Fire', 'Steel'],
+    abilities: {0: 'Harvest'},
+    weightkg: 200,
+  },
   Flingangel: {
     bs: {hp: 70, at: 103, df: 70, sa: 31, sd: 65, sp: 103},
     types: ['Fairy', 'Steel'],
@@ -16990,6 +17002,12 @@ const BCD: {[name: string]: SpeciesData} = {
     types: ['Ice', 'Dark'],
     abilities: {0: 'Skill Link'},
     weightkg: 4.2,
+  },
+  Gebbrilis: {
+    bs: {hp: 107, at: 30, df: 100, sa: 100, sd: 71, sp: 10},
+    types: ['Ground', 'Steel'],
+    abilities: {0: 'Cotton Down'},
+    weightkg: 163.3,
   },
   Goodjur: {
     bs: {hp: 75, at: 25, df: 70, sa: 135, sd: 70, sp: 90},
