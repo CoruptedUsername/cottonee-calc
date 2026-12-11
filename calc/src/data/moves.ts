@@ -5705,7 +5705,6 @@ const PM_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     bp: 80,
     type: 'Rock',
     category: 'Special',
-    self: {boosts: {spa: 1}},
   },
   'Scathing Swarm': {
     bp: 110,
@@ -8734,6 +8733,241 @@ const TM_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 };
 const TM: {[name: string]: MoveData} = extend(true, {}, SV, TM_PATCH);
 
+const PUBDOM_PATCH: {[name: string]: DeepPartial<MoveData>} = {
+  '24 Karat Labubu': {
+    type: 'Ghost',
+    bp: 65,
+    category: 'Special',
+    isSound: true,
+  },
+  'amazon delivery drone': {
+    type: 'Flying',
+    bp: 75,
+    category: 'Special',
+    isWind: true,
+  },
+  'Attack Order': {
+    type: 'Bug',
+    bp: 120,
+    category: 'Physical',
+    recoil: [1, 3],
+  },
+  'Bad Apple!!': {
+    type: 'Grass',
+    bp: 80,
+    category: 'Special',
+    secondaries: true,
+  },
+  'Bait and Tackle': {
+    type: 'Electric',
+    bp: 100,
+    category: 'Physical',
+    priority: -3,
+  },
+  'Beef Up': {
+    type: 'Ground',
+    bp: 0,
+    category: 'Status',
+  },
+  'Beyond Beef Kick': {
+    type: 'Ground',
+    bp: 60,
+    category: 'Physical',
+    priority: -6,
+    makesContact: true,
+  },
+  'Blunderblast': {
+    type: 'Bug',
+    bp: 100,
+    category: 'Physical',
+    isBullet: true,
+  },
+  'Crescent Shine': {
+    type: 'Fairy',
+    bp: 80,
+    category: 'Special',
+    secondaries: true,
+  },
+  'dark, fucked up version of Bullet Punch': {
+    type: 'Steel',
+    bp: 60,
+    category: 'Physical',
+    priority: 1,
+  },
+  'Defense Order': {
+    type: 'Bug',
+    bp: 0,
+    category: 'Status',
+  },
+  'Dragon Ascent': {
+    type: 'Flying',
+    bp: 80,
+    category: 'Physical',
+    makesContact: true,
+    overrideOffensiveStat: 'def',
+  },
+  'Falling Star': {
+    type: 'Fairy',
+    bp: 80,
+    category: 'Special',
+    secondaries: true,
+  },
+  Forge: {
+    type: 'Steel',
+    bp: 0,
+    category: 'Status',
+  },
+  Headlock: {
+    type: 'Fighting',
+    bp: 80,
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Hyperrealistic Quack': {
+    type: 'Flying',
+    bp: 95,
+    category: 'Special',
+    isSound: true,
+    target: 'allAdjacentFoes',
+  },
+  'Livewire': {
+    type: 'Electric',
+    bp: 0,
+    category: 'Status',
+  },
+  'Matcharuption': {
+    type: 'Grass',
+    bp: 140,
+    category: 'Special',
+  },
+  'Motor Charge': {
+    type: 'Electric',
+    bp: 0,
+    category: 'Status',
+  },
+  'Nerve Gas': {
+    type: 'Poison',
+    bp: 80,
+    category: 'Special',
+    secondaries: true,
+  },
+  'Over Ray': {
+    type: 'Fairy',
+    bp: 60,
+    category: 'Physical',
+    priority: 1,
+  },
+  'Pixie Dust': {
+    type: 'Grass',
+    bp: 0,
+    category: 'Status',
+  },
+  'Potential Punch': {
+    type: 'Electric',
+    bp: 90,
+    category: 'Physical',
+    makesContact: true,
+    isPunch: true,
+    drain: [1, 2],
+  },
+  'Power Sap': {
+    type: 'Electric',
+    bp: 0,
+    category: 'Status',
+  },
+  'Psystrike': {
+    type: 'Psychic',
+    bp: 120,
+    category: 'Physical',
+    makesContact: true,
+    self: {
+      boosts: {
+        atk: -1,
+        spa: -1,
+      },
+    },
+  },
+  'Raging Stream': {
+    type: 'Water',
+    bp: 80,
+    category: 'Special',
+    secondaries: true,
+  },
+  'Single Water Bash': {
+    type: 'Water',
+    bp: 55,
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Snap Trap': {
+    type: 'Steel',
+    bp: 90,
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Sour Snatch': {
+    type: 'Grass',
+    bp: 65,
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Sovereign Blade': {
+    type: 'Psychic',
+    bp: 20,
+    category: 'Special',
+    isSlicing: true,
+  },
+  'St Elmo\'s Fire': {
+    type: 'Psychic',
+    bp: 65,
+    category: 'Physical',
+  },
+  'Star Kick': {
+    type: 'Fairy',
+    bp: 80,
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Starfall': {
+    type: 'Dragon',
+    bp: 0,
+    category: 'Status',
+  },
+  'Teto Territory': {
+    type: 'Ice',
+    bp: 60,
+    category: 'Special',
+    isSound: true,
+    willCrit: true,
+  },
+  'Toxic Smoke': {
+    type: 'Poison',
+    bp: 85,
+    category: 'Special',
+    secondaries: true,
+  },
+  'Verglas Avarice': {
+    type: 'Ice',
+    bp: 90,
+    category: 'Special',
+    secondaries: true,
+  },
+  'Voice Mail': {
+    type: 'Flying',
+    bp: 100,
+    category: 'Special',
+    isSound: true,
+  },
+  'Wise Bird': {
+    type: 'Psychic',
+    bp: 120,
+    category: 'Physical',
+    makesContact: true,
+    recoil: [1, 3]
+  },
+};
+const PUBDOM: {[name: string]: MoveData} = extend(true, {}, SV, PUBDOM_PATCH);
+
 for (const j of Object.keys(TM)) {
   const i = TM[j];
   if (['Counter', 'Seismic Toss'].includes(j)) {
@@ -8777,7 +9011,7 @@ for (const j of Object.keys(TM)) {
 delete CHAMPIONS['Freeze-Dry'].secondaries;
 
 export const MOVES = [CHAMPIONS, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV, JS, BWYB, TH, MH, SV,
-  SV, PM, SV, SV, SV, FEVGC, SV, MEGASR, IF, SV, SV, GLACE, TM]; // New Gen Change
+  SV, PM, SV, SV, SV, FEVGC, SV, MEGASR, IF, SV, SV, GLACE, TM, PUBDOM]; // New Gen Change
 
 export class Moves implements I.Moves {
   private readonly gen: I.GenerationNum;

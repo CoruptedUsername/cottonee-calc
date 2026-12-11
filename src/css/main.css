@@ -427,6 +427,9 @@ th {
 .btn-xxxwide {
     width: 10em;
 }
+.btn-ultrawide {
+	width: 16em;
+}
 .btn-small {
     width: 4em;
 }

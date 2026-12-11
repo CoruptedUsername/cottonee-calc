@@ -1,395 +1,301 @@
 var SETDEX_TH = {
 	"Alice Margatroid": {
-		"Touhou Spikes": {"level":100,"ability":"Analytic","item":"Colbur Berry","nature":"Bold","evs":{"hp":248,"df":252,"sd":8},"ivs":{"at":0},"moves":["Psychic Noise","Ice Beam","Spikes","Recover"]},
-		"Touhou Tank": {"level":100,"ability":"Analytic","item":"Colbur Berry","nature":"Modest","evs":{"hp":248,"df":8,"sa":252},"ivs":{"at":0},"moves":["Psychic Noise","Aura Sphere","Flash Cannon","Recover"]}
+		"Defensive": {"level":100,"ability":"Competitive","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Flash Cannon","Psychic Noise","Spikes","Recover"]}
+	},
+	"Ariya Iwanaga": {
+		"Specially Defensive": {"level":100,"ability":"Immovable","item":"Leftovers","nature":"Calm","evs":{"hp":252,"sa":4,"sd":252},"ivs":{"at":0},"moves":["Power Gem","Will-O-Wisp","Recover","Stealth Rock"]}
 	},
 	"Benben Tsukumo": {
-		"Touhou PhysDef": {"level":100,"ability":"Volt Absorb","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Thunder Cage","Hyper Voice","Wish","Protect"]}
-	},
-	"Byakuren Hijiri": {
-		"Touhou Mixed Attacker": {"level":100,"ability":"Inner Focus","item":"Life Orb","nature":"Hasty","evs":{"at":4,"sa":252,"sp":252},"moves":["Close Combat","Psycho Boost","Forbidden Barrage","Mach Punch"]},
-		"Touhou Victory Dance": {"level":100,"ability":"Inner Focus","item":"Life Orb","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Zen Headbutt","Thunder Punch","Victory Dance"]}
-	},
-	"Chen": {
-		"Touhou Pivot": {"level":100,"ability":"Technician","item":"Loaded Dice","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Tail Slap","Bite","Fake Out","U-turn"]}
+		"Wish": {"level":100,"ability":"Volt Absorb","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Thunder Cage","Hidden Power [Ice]","Wish","Protect"]}
 	},
 	"Chimata Tenkyuu": {
-		"Touhou Physically Defensive": {"level":100,"ability":"Property","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Make It Rain","Volt Switch","Defog","Moonlight"]},
-		"Touhou Specially Defensive": {"level":100,"ability":"Property","item":"Leftovers","nature":"Calm","evs":{"hp":252,"df":4,"sd":252},"ivs":{"at":0},"moves":["Make It Rain","Volt Switch","Defog","Moonlight"]},
-		"Touhou Choice Scarf": {"level":100,"ability":"Property","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Make It Rain","Volt Switch","Trick","Moonlight"]}
+		"Defensive": {"level":100,"ability":"Property","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"ivs":{"at":0},"moves":["Make It Rain","Volt Switch","Defog","Moonlight"]},
+		"Choice Scarf": {"level":100,"ability":"Property","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Make It Rain","Volt Switch","Trick","Defog"]}
 	},
-	"Chiyari Tenkajin": {
-		"Touhou Dragon Dance": {"level":100,"ability":"Bloodsucker","item":"Heavy-Duty Boots","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Flare Blitz","Poltergeist","Drain Punch","Dragon Dance"]}
+	"Chimi Houjuu": {
+		"All-Out Attacker": {"level":100,"ability":"Magic Guard","item":"Life Orb","nature":"Hasty","evs":{"at":252,"sa":4,"sp":252},"moves":["Wood Hammer","Knock Off","Sludge Bomb","Rapid Spin"]}
 	},
 	"Cirno": {
-		"Touhou Snow Sweeper": {"level":100,"ability":"Slush Rush","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Blizzard","Moonblast","Surf","Freeze-Dry"]}
+		"Snow Sweeper": {"level":100,"ability":"Slush Rush","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Blizzard","Moonblast","Freeze-Dry","Surf"]}
+	},
+	"Cirno-Tanned": {
+		"All-Out Attacker": {"level":100,"ability":"Drought","item":"Summer Backdoor","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["Triple Axel","Solar Beam","Weather Ball","Ice Shard"]}
 	},
 	"Clownpiece": {
-		"Touhou Utility": {"level":100,"ability":"Flame Body","item":"Heavy-Duty Boots","nature":"Timid","evs":{"df":4,"sa":252,"sp":252},"ivs":{"at":0},"moves":["Moonblast","Torch Song","Encore","Moonlight"]}
-	},
-	"Daiyousei": {
-		"Touhou Misty Sweeper": {"level":100,"ability":"Misty Step","item":"Life Orb","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Moonblast","Surf","Giga Drain","Nasty Plot"]}
-	},
-	"Doremy Sweet": {
-		"Touhou Psychic Surge": {"level":100,"ability":"Psychic Surge","item":"Terrain Extender","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Future Sight","Yawn","Teleport","Recover"]}
+		"Fast Wall": {"level":100,"ability":"Flame Body","item":"Heavy-Duty Boots","nature":"Timid","evs":{"df":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Torch Song","Moonblast","Encore","Moonlight"]}
 	},
 	"Eika Ebisu": {
-		"Touhou Defensive": {"level":100,"ability":"Water Absorb","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Shadow Ball","Toxic","Spikes","Recover"]}
+		"Stone Stacking": {"level":100,"ability":"Water Absorb","item":"Spell Tag","nature":"Modest","evs":{"hp":200,"sa":252,"sp":56},"ivs":{"at":0},"moves":["Stone Stacking","Power Gem","Toxic","Recover"]}
 	},
 	"Eiki Shiki": {
-		"Touhou Assault Vest": {"level":100,"ability":"Black and White","item":"Assault Vest","nature":"Modest","evs":{"hp":172,"sa":252,"sp":84},"ivs":{"at":0},"moves":["Judgment","Fire Blast","Shadow Ball","Psychic"]},
-		"Touhou Plate Attacker": {"level":100,"ability":"Black and White","item":"Splash Plate","nature":"Hasty","evs":{"at":4,"sa":252,"sp":252},"moves":["Judgment","Fire Blast","Dazzling Gleam","Wood Hammer"]}
+		"Choice Specs": {"level":100,"ability":"Black and White","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Judgment","Fire Blast","Shadow Ball","Dazzling Gleam"]},
+		"Plate Attacker": {"level":100,"ability":"Black and White","item":"Icicle Plate","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Judgment","Fire Blast","Hyper Voice","Calm Mind"]}
 	},
 	"Eirin Yagokoro": {
-		"Touhou Swords Dance": {"level":100,"ability":"Brain of the Moon","item":"Black Sludge","nature":"Adamant","evs":{"hp":248,"at":176,"sp":84},"moves":["Poison Jab","Knock Off","Swords Dance","Recover"]}
+		"Defensive": {"level":100,"ability":"Brain of the Moon","item":"Black Sludge","nature":"Impish","evs":{"hp":252,"df":252,"sd":4},"moves":["Poison Jab","Knock Off","Toxic","Recover"]}
 	},
 	"Enoko Mitsugashira": {
-		"Touhou Swords Dance": {"level":100,"ability":"Strong Jaw","item":"Black Glasses","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Crunch","Iron Chomp","Sucker Punch","Swords Dance"]}
+		"Swords Dance": {"level":100,"ability":"Strong Jaw","item":"Black Glasses","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Crunch","Iron Chomp","Sucker Punch","Swords Dance"]}
 	},
 	"Eternity Larva": {
-		"Touhou Quiver Dance": {"level":100,"ability":"Flash Fire","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Hurricane","Heat Wave","U-turn","Quiver Dance"]}
-	},
-	"F": {
-		"Touhou Ichirin Kumoi": {"level":100,"ability":"Summon Nyuudou","item":"Punching Glove","nature":"Brave","evs":{"hp":252,"at":252,"sd":4},"ivs":{"sp":0},"moves":["Drain Punch","Cloud Fist","Bulk Up","Trick Room"]},
-		"Touhou Hisami Yomotsu": {"level":100,"ability":"Sticky Hold","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Giga Drain","Shadow Ball","Calm Mind","Strength Sap"]},
-		"Touhou Aya Shameimaru": {"level":100,"ability":"Infiltrator","item":"Heavy-Duty Boots","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Brave Bird","Knock Off","U-turn","Encore"]},
-		"Touhou Mononobe no Futo": {"level":100,"ability":"Natural Cure","item":"Heavy-Duty Boots","nature":"Careful","evs":{"hp":248,"df":8,"sd":252},"moves":["Water Plates","Will-O-Wisp","Stealth Rock","Rest"]},
-		"Touhou Aunn Komano": {"level":100,"ability":"Rock Head","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Head Smash","Submission","Horn Leech","Tidy Up"]}
+		"Choice Specs": {"level":100,"ability":"Regenerator","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Hurricane","Bug Buzz","Clanging Scales","Heat Wave"]}
 	},
 	"Flandre Scarlet": {
-		"Touhou Choice Scarf": {"level":100,"ability":"Moxie","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Fire Lash","Crunch","Explosion","Trick"]},
-		"Touhou Special Attacker": {"level":100,"ability":"Mold Breaker","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Searing Shot","Forbidden Barrage","Scorching Sands","Trick"]}
+		"Choice Specs": {"level":100,"ability":"Mold Breaker","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Forbidden Barrage","Searing Shot","Scorching Sands","Trick"]},
+		"Choice Scarf": {"level":100,"ability":"Moxie","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Fire Lash","Crunch","Flare Blitz","Trick"]}
 	},
 	"Fujiwara no Mokou": {
-		"Touhou Wallbreaker": {"level":100,"ability":"Regenerator","item":"Choice Band","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Flare Blitz","High Jump Kick","Wild Charge","Blaze Kick"]},
-		"Touhou Choice Scarf": {"level":100,"ability":"Regenerator","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Flare Blitz","High Jump Kick","Wild Charge","Defog"]},
-		"Touhou Assault Vest": {"level":100,"ability":"Regenerator","item":"Assault Vest","nature":"Adamant","evs":{"at":252,"sd":244,"sp":12},"moves":["Flare Blitz","High Jump Kick","Wild Charge","Power-Up Punch"]}
+		"Choice Scarf": {"level":100,"ability":"Regenerator","item":"Choice Scarf","nature":"Adamant","evs":{"at":124,"df":224,"sp":160},"moves":["Flare Blitz","High Jump Kick","Wild Charge","Defog"]}
 	},
 	"Hata no Kokoro": {
-		"Touhou Choice Band": {"level":100,"ability":"Libero","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Poltergeist","Aqua Step","Close Combat","Triple Axel"]}
+		"Choice Band": {"level":100,"ability":"Libero","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Poltergeist","Close Combat","Triple Axel","Aqua Step"]}
 	},
-	"Hatate Himekaidou": {
-		"Touhou Stored Power": {"level":100,"ability":"Technician","item":"Heavy-Duty Boots","nature":"Timid","evs":{"hp":252,"df":80,"sp":176},"ivs":{"at":0},"moves":["Air Cutter","Stored Power","Barrier","Calm Mind"]}
-	},
-	"Hecatia-Otherworld": {
-		"Touhou Body Swap": {"level":100,"ability":"Pressure","item":"Heavy-Duty Boots","nature":"Timid","evs":{"df":4,"sa":252,"sp":252},"ivs":{"at":0},"moves":["Moonblast","Hydro Pump","Fire Blast","Body Swap"]}
-	},
-	"Hina Kagiyama": {
-		"Touhou Assault Vest": {"level":100,"ability":"Flare Boost","item":"Assault Vest","nature":"Sassy","evs":{"hp":248,"df":8,"sd":252},"moves":["Dark Pulse","Fire Blast","Mortal Spin","U-turn"]}
+	"Hisami Yomotsu": {
+		"Defensive": {"level":100,"ability":"Sticky Hold","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"ivs":{"at":0},"moves":["Giga Drain","Shadow Ball","Calm Mind","Strength Sap"]}
 	},
 	"Hong Meiling": {
-		"Touhou Dragon Dance": {"level":100,"ability":"Comatose","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Meteor Mash","Stone Edge","Dragon Dance"]},
-		"Touhou Choice Scarf": {"level":100,"ability":"Comatose","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Outrage","Knock Off","U-turn"]}
+		"Choice Scarf": {"level":100,"ability":"Comatose","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Dragon Claw","Knock Off","U-turn"]},
+		"Dragon Dance": {"level":100,"ability":"Comatose","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Stone Edge","Meteor Mash","Dragon Dance"]}
+	},
+	"Ichirin Kumoi": {
+		"Bulk Up": {"level":100,"ability":"Summon Nyuudou","item":"Punching Glove","nature":"Adamant","evs":{"hp":172,"at":252,"sp":84},"moves":["Drain Punch","Cloud Fist","Bullet Punch","Bulk Up"]}
 	},
 	"Iku Nagae": {
-		"Touhou Offensive": {"level":100,"ability":"Multiscale","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Draco Meteor","Thunderbolt","Fiery Dance","Recover"]},
-		"Touhou Defensive": {"level":100,"ability":"Levitate","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"moves":["Revelation Dance","Fiery Dance","Rapid Spin","Recover"]},
-		"Touhou Dragon Dance": {"level":100,"ability":"Multiscale","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Supercell Slam","Dragon Claw","Dragon Ascent","Dragon Dance"]}
+		"Offensive Rapid Spin": {"level":100,"ability":"Levitate","item":"Leftovers","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"moves":["Draco Meteor","Thunderbolt","Rapid Spin","Recover"]},
+		"Choice Specs": {"level":100,"ability":"Levitate","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"moves":["Draco Meteor","Thunderbolt","Fiery Dance","Flip Turn"]},
+		"Special Attacker": {"level":100,"ability":"Multiscale","item":"Heavy-Duty Boots","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Draco Meteor","Thunderbolt","Fiery Dance","Recover"]},
+		"Defensive": {"level":100,"ability":"Levitate","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"moves":["Revelation Dance","Flip Turn","Rapid Spin","Recover"]}
 	},
 	"Joon Yorigami": {
-		"Touhou Nasty Plot": {"level":100,"ability":"Fool's Gold","item":"Air Balloon","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Make It Rain","Sludge Bomb","Fire Blast","Nasty Plot"]}
+		"Defensive": {"level":100,"ability":"Fool's Gold","item":"Ability Shield","nature":"Bold","evs":{"hp":252,"df":228,"sp":28},"ivs":{"at":0},"moves":["Sludge Bomb","Flamethrower","Nasty Plot","Recover"]}
 	},
 	"Junko": {
-		"Touhou Calm Mind": {"level":100,"ability":"Mold Breaker","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Earth Power","Ice Beam","Calm Mind","Recover"]},
-		"Touhou Swords Dance": {"level":100,"ability":"Mold Breaker","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Frustration","Hyperspace Fury","Earthquake","Swords Dance"]},
-		"Touhou Bulk Up": {"level":100,"ability":"Mold Breaker","item":"Leftovers","nature":"Careful","evs":{"hp":252,"at":4,"sd":252},"moves":["Frustration","Earthquake","Bulk Up","Recover"]}
+		"SpDef Swords Dance": {"level":100,"ability":"Mold Breaker","item":"Leftovers","nature":"Careful","evs":{"hp":252,"sd":176,"sp":80},"moves":["Frustration","Earthquake","Swords Dance","Recover"]},
+		"Calm Mind": {"level":100,"ability":"Mold Breaker","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":176,"sp":80},"ivs":{"at":0},"moves":["Earth Power","Ice Beam","Calm Mind","Recover"]}
 	},
 	"Kagerou Imaizumi": {
-		"Touhou Physical Attacker": {"level":100,"ability":"Fluffy","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Double-Edge","Knock Off","Hone Claws","Moonlight"]},
-		"Touhou Choice Band": {"level":100,"ability":"Strong Jaw","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Double-Edge","Crunch","Facade","Fire Fang"]}
+		"Choice Band": {"level":100,"ability":"Strong Jaw","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Crunch","Hyper Fang","Fire Fang","Ice Fang"]}
 	},
 	"Kaguya Houraisan": {
-		"Touhou Defensive": {"level":100,"ability":"Magic Guard","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"ivs":{"at":0},"moves":["Moonblast","Power Gem","Recover","Stealth Rock"]},
-		"Touhou 3 Attacks": {"level":100,"ability":"Magic Guard","item":"Life Orb","nature":"Modest","evs":{"df":4,"sa":252,"sp":252},"ivs":{"at":0},"moves":["Moonblast","Power Gem","Mystical Fire","Recover"]}
+		"Stealth Rock": {"level":100,"ability":"Magic Guard","item":"Life Orb","nature":"Modest","evs":{"hp":124,"df":52,"sa":148,"sd":172,"sp":12},"ivs":{"at":0},"moves":["Moonblast","Mystical Fire","Stealth Rock","Recover"]},
+		"Cosmic Power": {"level":100,"ability":"Magic Guard","item":"Life Orb","nature":"Modest","evs":{"hp":124,"df":52,"sa":148,"sd":172,"sp":12},"ivs":{"at":0},"moves":["Moonblast","Mystical Fire","Cosmic Power","Recover"]}
 	},
 	"Kanako Yasaka": {
-		"Touhou Hazard Setter": {"level":100,"ability":"Storm Drain","item":"Rocky Helmet","nature":"Impish","evs":{"hp":252,"df":252,"sd":4},"moves":["Earthquake","Stone Edge","Wood Hammer","Stealth Rock"]},
-		"Touhou Life Dew": {"level":100,"ability":"Storm Drain","item":"Leftovers","nature":"Relaxed","evs":{"hp":252,"df":252,"sd":4},"moves":["Earthquake","Hurricane","Glare","Spikes"]}
+		"Specially Defensive": {"level":100,"ability":"Storm Drain","item":"Leftovers","nature":"Sassy","evs":{"hp":252,"df":4,"sd":252},"moves":["Earthquake","Hurricane","Spikes","Glare"]},
+		"Physically Defensive": {"level":100,"ability":"Storm Drain","item":"Leftovers","nature":"Impish","evs":{"hp":252,"df":252,"sd":4},"moves":["Earthquake","Wood Hammer","Stone Edge","Spikes"]}
 	},
 	"Kasen Ibaraki": {
-		"Touhou Bulk Up": {"level":100,"ability":"Wicked Power","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Horn Leech","High Jump Kick","Wicked Blow","Bulk Up"]},
-		"Touhou Choice Band": {"level":100,"ability":"Wicked Power","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Horn Leech","High Jump Kick","Wicked Blow","Mach Punch"]},
-		"Touhou Assault Vest": {"level":100,"ability":"Wicked Power","item":"Assault Vest","nature":"Adamant","evs":{"hp":252,"at":252,"sd":4},"moves":["High Jump Kick","Horn Leech","Wicked Blow","Mach Punch"]}
+		"Choice Band": {"level":100,"ability":"Wicked Power","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["High Jump Kick","Horn Leech","Wicked Blow","Mach Punch"]},
+		"Assault Vest": {"level":100,"ability":"Wicked Power","item":"Assault Vest","nature":"Adamant","evs":{"hp":252,"at":252,"sd":4},"moves":["High Jump Kick","Horn Leech","Wicked Blow","Mach Punch"]}
 	},
 	"Keiki Haniyasushin": {
-		"Touhou All Out Attacker": {"level":100,"ability":"Electric Surge","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Thunderbolt","Earth Power","Draco Meteor","Tera Starstorm"]},
-		"Touhou Mixed Attacker": {"level":100,"ability":"Electric Surge","item":"Life Orb","nature":"Hasty","evs":{"at":4,"sa":252,"sp":252},"moves":["Thunderbolt","Draco Meteor","V-create","Shore Up"]}
+		"All-Out Attacker": {"level":100,"ability":"Electric Surge","item":"Life Orb","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["Thunderbolt","Earth Power","V-create","Draco Meteor"]},
+		"Utility": {"level":100,"ability":"Electric Surge","item":"Rocky Helmet","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Thunderbolt","Earth Power","Stealth Rock","Shore Up"]}
 	},
 	"Keine": {
-		"Touhou Choice Specs": {"level":100,"ability":"Were-Hakutaku","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Tachyon Cutter","Draco Meteor","Earth Power","Volt Switch"]}
-	},
-	"Kisume": {
-		"Touhou Shell Smash": {"level":100,"ability":"Guts","item":"Flame Orb","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Knock Off","Facade","Sucker Punch","Shell Smash"]}
-	},
-	"Koakuma": {
-		"Touhou Utility": {"level":100,"ability":"Prankster","item":"Choice Scarf","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Dark Pulse","Switcheroo","Destiny Bond","Will-O-Wisp"]}
+		"Choice Specs": {"level":100,"ability":"Were-Hakutaku","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Tachyon Cutter","Earth Power","Volt Switch","Draco Meteor"]}
 	},
 	"Kogasa Tatara": {
-		"Touhou Swords Dance": {"level":100,"ability":"Surprise","item":"Mystic Water","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Wave Crash","Play Rough","Aqua Jet","Swords Dance"]},
-		"Touhou Choice Item": {"level":100,"ability":"Surprise","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Wave Crash","Play Rough","U-turn","Aqua Jet"]},
-		"Touhou Utility": {"level":100,"ability":"Surprise","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"hp":248,"sd":108,"sp":152},"moves":["Wave Crash","Play Rough","U-turn","Defog"]}
+		"Swords Dance": {"level":100,"ability":"Surprise","item":"Mystic Water","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Wave Crash","Play Rough","Aqua Jet","Swords Dance"]},
+		"Choice Band": {"level":100,"ability":"Surprise","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Wave Crash","Play Rough","Aqua Jet","U-turn"]}
 	},
 	"Koishi Komeiji": {
-		"Touhou Pivot": {"level":100,"ability":"Unaware","item":"Heavy-Duty Boots","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"moves":["Psychic Noise","U-turn","Encore","Recover"]}
+		"Psychic Terrain Sweeper": {"level":100,"ability":"Delusion","item":"Leftovers","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Stored Power","Draining Kiss","Calm Mind","Substitute"]},
+		"Pivot": {"level":100,"ability":"Unaware","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"moves":["Psychic Noise","U-turn","Recover","Encore"]}
 	},
 	"Komachi Onozuka": {
-		"Touhou Court Change": {"level":100,"ability":"Unaware","item":"Heavy-Duty Boots","nature":"Careful","evs":{"hp":252,"df":4,"sd":252},"moves":["Spirit Shackle","Court Change","Yawn","Slack Off"]}
+		"Court Change": {"level":100,"ability":"Unaware","item":"Heavy-Duty Boots","nature":"Careful","evs":{"hp":252,"df":4,"sd":252},"moves":["Spirit Shackle","Yawn","Court Change","Recover"]}
 	},
-	"Kyouko Kasodani": {
-		"Touhou Choice Specs": {"level":100,"ability":"Echo","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Boomburst","Shadow Ball","Focus Blast","Sparkling Aria"]}
+	"Kutaka Niwatari": {
+		"Throat Spray": {"level":100,"ability":"Simple","item":"Throat Spray","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Sparkling Aria","Air Slash","Stored Power","Agility"]}
 	},
 	"Letty Whiterock": {
-		"Touhou Aurora Veil": {"level":100,"ability":"Snow Warning","item":"Light Clay","nature":"Bold","evs":{"hp":248,"df":252,"sa":8},"ivs":{"at":0},"moves":["Blizzard","Body Press","Freeze-Dry","Aurora Veil"]}
+		"Aurora Veil": {"level":100,"ability":"Snow Warning","item":"Light Clay","nature":"Bold","evs":{"hp":248,"df":252,"sa":8},"ivs":{"at":0},"moves":["Blizzard","Body Press","Toxic","Aurora Veil"]}
 	},
 	"Lily White": {
-		"Touhou Utility": {"level":100,"ability":"Regenerator","item":"Rocky Helmet","nature":"Bold","evs":{"hp":248,"df":188,"sp":72},"ivs":{"at":0},"moves":["Leaf Storm","Nature's Madness","Teleport","Defog"]},
-		"Touhou Choice Scarf": {"level":100,"ability":"Regenerator","item":"Choice Scarf","nature":"Timid","evs":{"hp":252,"sa":40,"sp":216},"moves":["Leaf Storm","Springtide Storm","U-turn","Defog"]},
-		"Touhou Grassy Surge": {"level":100,"ability":"Grassy Surge","item":"Terrain Extender","nature":"Timid","evs":{"hp":252,"sa":40,"sp":216},"moves":["Leaf Storm","Springtide Storm","U-turn","Nature's Madness"]},
-		"Touhou Assault Vest": {"level":100,"ability":"Regenerator","item":"Assault Vest","nature":"Calm","evs":{"hp":248,"sd":188,"sp":72},"moves":["Leaf Storm","Springtide Storm","U-turn","Nature's Madness"]}
+		"Utility": {"level":100,"ability":"Regenerator","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":216,"sp":40},"moves":["Leaf Storm","Springtide Storm","U-turn","Defog"]},
+		"Choice Scarf": {"level":100,"ability":"Grassy Surge","item":"Choice Scarf","nature":"Timid","evs":{"hp":4,"sa":252,"sp":252},"moves":["Leaf Storm","Springtide Storm","U-turn","Nature's Madness"]},
+		"Assault Vest": {"level":100,"ability":"Regenerator","item":"Assault Vest","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"moves":["Leaf Storm","Springtide Storm","U-turn","Nature's Madness"]},
+		"Terrain Extender": {"level":100,"ability":"Grassy Surge","item":"Terrain Extender","nature":"Bold","evs":{"hp":252,"df":216,"sp":40},"moves":["Leaf Storm","Springtide Storm","U-turn","Aromatherapy"]}
 	},
 	"Luna Child": {
-		"Touhou Choice Scarf": {"level":100,"ability":"Soundproof","item":"Choice Scarf","nature":"Timid","evs":{"hp":180,"sa":152,"sp":176},"moves":["Moonblast","Night Daze","U-turn","Switcheroo"]},
-		"Touhou Pivot": {"level":100,"ability":"Soundproof","item":"Heavy-Duty Boots","nature":"Timid","evs":{"hp":252,"sd":80,"sp":176},"moves":["Moonblast","U-turn","Defog","Moonlight"]}
-	},
-	"Lunasa Prismriver": {
-		"Touhou Calm Mind": {"level":100,"ability":"Shadow Shield","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Shadow Ball","Moonblast","Calm Mind","Destiny Bond"]}
-	},
-	"Lyrica Prismriver": {
-		"Touhou 3 Attacks": {"level":100,"ability":"Soundproof","item":"Leftovers","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Hex","Torch Song","Alluring Voice","Will-O-Wisp"]}
-	},
-	"Mai Teireida": {
-		"Touhou Pivot": {"level":100,"ability":"Vital Spirit","item":"Life Orb","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["High Jump Kick","Throat Chop","U-turn","Encore"]}
-	},
-	"Mamizou Futatsuiwa": {
-		"Touhou Grassy Surge Sweeper": {"level":100,"ability":"Solid Rock","item":"Sitrus Berry","nature":"Careful","evs":{"hp":252,"df":4,"sd":252},"moves":["Grassy Glide","Body Slam","Stomping Tantrum","Belly Drum"]}
+		"Utility": {"level":100,"ability":"Soundproof","item":"Heavy-Duty Boots","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"moves":["Moonblast","U-turn","Defog","Moonlight"]},
+		"Calm Mind": {"level":100,"ability":"Soundproof","item":"Life Orb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Moonblast","Dark Pulse","Calm Mind","Moonlight"]}
 	},
 	"Marisa Kirisame": {
-		"Touhou Physical-bias Attacker": {"level":100,"ability":"Reckless","item":"Heavy-Duty Boots","nature":"Hasty","evs":{"at":252,"sa":4,"sp":252},"moves":["Double-Edge","Overheat","Knock Off","U-turn"]},
-		"Touhou Special-bias Attacker": {"level":100,"ability":"Reckless","item":"Heavy-Duty Boots","nature":"Hasty","evs":{"at":4,"sa":252,"sp":252},"moves":["Fire Blast","Double-Edge","Light of Ruin","U-turn"]}
-	},
-	"Mayumi Joutouguu": {
-		"Touhou Lead": {"level":100,"ability":"Defiant","item":"Custap Berry","nature":"Jolly","evs":{"hp":252,"sd":4,"sp":252},"moves":["Earthquake","Spikes","Stealth Rock","Healing Wish"]}
+		"Mixed Attacker": {"level":100,"ability":"Magician","item":"Heavy-Duty Boots","nature":"Hasty","evs":{"at":4,"sa":252,"sp":252},"moves":["Fire Blast","Double-Edge","Light of Ruin","U-turn"]},
+		"Choice Band": {"level":100,"ability":"Reckless","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Flare Blitz","Double-Edge","Knock Off","U-turn"]}
 	},
 	"Medicine Melancholy": {
-		"Touhou Physically Defensive": {"level":100,"ability":"Liquid Ooze","item":"Rocky Helmet","nature":"Bold","evs":{"hp":248,"df":252,"sa":8},"ivs":{"at":0},"moves":["Sludge Bomb","Toxic Spikes","Corrosive Gas","Strength Sap"]}
-	},
-	"Megumu Iizunamaru": {
-		"Touhou Vingumu": {"level":100,"ability":"Pressure","item":"Leftovers","nature":"Timid","evs":{"hp":252,"df":4,"sp":252},"ivs":{"at":0},"moves":["Bleakwind Storm","Calm Mind","Substitute","Protect"]}
-	},
-	"Merlin Prismriver": {
-		"Touhou Hex": {"level":100,"ability":"Berserk","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Hex","Boomburst","Thunder Wave","Encore"]}
-	},
-	"Mike Gotoukuji": {
-		"Touhou Special Attacker": {"level":100,"ability":"Super Luck","item":"Scope Lens","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Make It Rain","Focus Blast","Psychic","U-turn"]}
+		"Defensive": {"level":100,"ability":"Poison Point","item":"Rocky Helmet","nature":"Bold","evs":{"hp":248,"df":252,"sa":8},"ivs":{"at":0},"moves":["Sludge Bomb","Body Press","Toxic Spikes","Strength Sap"]}
 	},
 	"Minamitsu Murasa": {
-		"Touhou Choice Band": {"level":100,"ability":"Aftermath","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Wave Crash","Poltergeist","Ice Spinner","Shadow Claw"]}
+		"Choice Item": {"level":100,"ability":"Watery Grave","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Wave Crash","Poltergeist","Ice Spinner","Liquidation"]}
 	},
 	"Minoriko Aki": {
-		"Touhou Defensive": {"level":100,"ability":"Sap Sipper","item":"Leftovers","nature":"Calm","evs":{"hp":252,"df":4,"sd":252},"ivs":{"at":0},"moves":["Apple Acid","Earth Power","Stealth Rock","Synthesis"]}
-	},
-	"Misumaru Tamatsukuri": {
-		"Touhou Meteor Beam": {"level":100,"ability":"Beads of Ruin","item":"Power Herb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Meteor Beam","Power Gem","Psychic","Stealth Rock"]}
+		"Defensive": {"level":100,"ability":"Sap Sipper","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":56,"sd":200},"ivs":{"at":0},"moves":["Apple Acid","Earth Power","Synthesis","Stealth Rock"]}
 	},
 	"Momiji Inubashiri": {
-		"Touhou Swords Dance": {"level":100,"ability":"Strong Jaw","item":"Life Orb","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Behemoth Blade","Close Combat","Extreme Speed","Swords Dance"]}
+		"Swords Dance": {"level":100,"ability":"Guard Dog","item":"Air Balloon","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Behemoth Blade","Close Combat","Extreme Speed","Swords Dance"]},
+		"Defensive": {"level":100,"ability":"Guard Dog","item":"Leftovers","nature":"Impish","evs":{"hp":252,"df":176,"sp":80},"moves":["Behemoth Blade","Body Press","Iron Defense","Stealth Rock"]}
 	},
-	"Momoyo Himemushi": {
-		"Touhou Hone Claws": {"level":100,"ability":"Speed Boost","item":"Heavy-Duty Boots","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Excavate","Leech Life","Superpower","Hone Claws"]}
+	"Mononobe no Futo": {
+		"Offensive Utility": {"level":100,"ability":"Super Luck","item":"Scope Lens","nature":"Adamant","evs":{"at":252,"df":4,"sp":252},"moves":["Water Plates","Blaze Kick","Will-O-Wisp","Defog"]},
+		"Defensive": {"level":100,"ability":"Natural Cure","item":"Heavy-Duty Boots","nature":"Careful","evs":{"hp":248,"df":8,"sd":252},"moves":["Water Plates","Will-O-Wisp","Defog","Rest"]}
+	},
+	"Moon": {
+		"(Moon) All-Out Attacker (Hecatia-Otherworld) (F) @ Moon Ston": {"level":100,"ability":"Pressure","item":"Moon Stone","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Draco Meteor","Moonblast","Hydro Pump","Flamethrower"]}
 	},
 	"Mystia Lorelei": {
-		"Touhou Physical Attacker": {"level":100,"ability":"Tough Claws","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Knock Off","Brave Bird","Sucker Punch","U-turn"]}
+		"Pivot": {"level":100,"ability":"Tough Claws","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Knock Off","Brave Bird","U-turn","Drill Run"]}
+	},
+	"Nareko Michigami": {
+		"Defensive": {"level":100,"ability":"Filter","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Earth Power","Psyshock","Calm Mind","Shore Up"]},
+		"Offensive": {"level":100,"ability":"Filter","item":"Colbur Berry","nature":"Modest","evs":{"hp":76,"sa":252,"sp":180},"ivs":{"at":0},"moves":["Earth Power","Psyshock","Calm Mind","Shore Up"]}
 	},
 	"Narumi Yatadera": {
-		"Touhou Sturdy Calm Mind": {"level":100,"ability":"Sturdy","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Ice Beam","Power Gem","Magma Storm","Calm Mind"]}
+		"Sturdy": {"level":100,"ability":"Sturdy","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Ice Beam","Power Gem","Magma Storm","Stealth Rock"]}
 	},
 	"Nazrin": {
-		"Touhou Pivot": {"level":100,"ability":"Lightning Rod","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Make It Rain","Earth Power","Volt Switch","Dazzling Gleam"]}
+		"Utility": {"level":100,"ability":"Lightning Rod","item":"Rocky Helmet","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Make It Rain","Earth Power","Stealth Rock","Parting Shot"]}
 	},
 	"Nemuno Sakata": {
-		"Touhou Choice Scarf": {"level":100,"ability":"Cut Deep","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Leaf Blade","Mighty Cleave","Knock Off","Earthquake"]}
+		"Choice Scarf": {"level":100,"ability":"Cut Deep","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Mighty Cleave","Leaf Blade","Knock Off","Earthquake"]}
+	},
+	"Nina Watari": {
+		"Choice Scarf": {"level":100,"ability":"Trace","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Surf","Electro Drift","Icy Wind","Volt Switch"]},
+		"Defensive": {"level":100,"ability":"Trace","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"moves":["Surf","Volt Switch","Toxic","Rapid Spin"]},
+		"Offensive": {"level":100,"ability":"Trace","item":"Power Herb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Hydro Pump","Electro Drift","Meteor Beam","Icy Wind"]}
 	},
 	"Nitori Kawashiro": {
-		"Touhou Shift Gear": {"level":100,"ability":"Transistor","item":"Air Balloon","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Super Scope 3d","Iron Head","Supercell Slam","Shift Gear"]},
-		"Touhou Rain Sweeper": {"level":100,"ability":"Swift Swim","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"moves":["Hydro Pump","Ice Beam","Volt Switch","Flip Turn"]}
-	},
-	"Nue Houjuu": {
-		"Touhou Defensive": {"level":100,"ability":"Undefined Defense","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Hex","Foul Play","Glare","Taunt"]}
-	},
-	"Okina Matara": {
-		"Touhou Physical Attacker": {"level":100,"ability":"Four Seasons","item":"Choice Band","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Double-Edge","Knock Off","Flare Blitz","Icicle Crash"]}
-	},
-	"Parsee Mizuhashi": {
-		"Touhou Anti-Setup": {"level":100,"ability":"Jealous","item":"Leftovers","nature":"Careful","evs":{"hp":252,"at":4,"sd":252},"moves":["Night Slash","Spectral Thief","Curse","Recover"]}
+		"Shift Gear": {"level":100,"ability":"Swift Swim","item":"Air Balloon","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Super Scope 3d","Supercell Slam","Ice Beam","Shift Gear"]}
 	},
 	"Patchouli Knowledge": {
-		"Touhou Choice Item": {"level":100,"ability":"Anemic","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Mist Ball","Blue Flare","Moongeist Beam","Energy Ball"]}
-	},
-	"Raiko Horikawa": {
-		"Touhou All-Out Attacker": {"level":100,"ability":"Lightning Rod","item":"Throat Spray","nature":"Modest","evs":{"df":4,"sa":252,"sp":252},"moves":["Thunderbolt","Boomburst","Thunderclap","Drum Beating"]}
+		"All-Out Attacker": {"level":100,"ability":"Anemic","item":"Life Orb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Mist Ball","Blue Flare","Moongeist Beam","Surf"]},
+		"Choice Item": {"level":100,"ability":"Anemic","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Mist Ball","Blue Flare","Moongeist Beam","Energy Ball"]}
 	},
 	"Ran Yakumo": {
-		"Touhou Choice Scarf": {"level":100,"ability":"Download","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Psychic","Fire Blast","U-turn","Final Gambit"]},
-		"Touhou Lead": {"level":100,"ability":"Fluffy","item":"Focus Sash","nature":"Timid","evs":{"hp":248,"sa":8,"sp":252},"ivs":{"at":0},"moves":["Psychic","Final Gambit","Stealth Rock","Taunt"]}
+		"Choice Scarf": {"level":100,"ability":"Download","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Psychic","Fire Blast","Ice Beam","U-turn"]}
 	},
 	"Reimu Hakurei": {
-		"Touhou Offensive Calm Mind": {"level":100,"ability":"Purifying Salt","item":"Leftovers","nature":"Modest","evs":{"hp":248,"sa":176,"sp":84},"ivs":{"at":0},"moves":["Dream Seal","Aura Sphere","Calm Mind","Recover"]},
-		"Touhou Defensive Calm Mind": {"level":100,"ability":"Purifying Salt","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Dream Seal","Thunder Wave","Calm Mind","Recover"]},
-		"Touhou Defog": {"level":100,"ability":"Purifying Salt","item":"Leftovers","nature":"Sassy","evs":{"hp":252,"df":4,"sd":252},"moves":["Dream Seal","Thunderous Kick","Defog","Recover"]}
+		"Calm Mind": {"level":100,"ability":"Purifying Salt","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"ivs":{"at":0},"moves":["Dream Seal","Aura Sphere","Calm Mind","Recover"]},
+		"Disruptor": {"level":100,"ability":"Purifying Salt","item":"Leftovers","nature":"Relaxed","evs":{"hp":252,"df":252,"sd":4},"moves":["Dream Seal","Thunderous Kick","Thunder Wave","Recover"]}
 	},
 	"Reisen Inaba": {
-		"Touhou Pivot": {"level":100,"ability":"Psychic Surge","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Freezing Glare","Volt Switch","Heat Wave","Lunatic Bullet"]}
+		"Pivot": {"level":100,"ability":"Psychic Surge","item":"Twisted Spoon","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Freezing Glare","Volt Switch","Heat Wave","Lunatic Bullet"]}
 	},
 	"Remilia Scarlet": {
-		"Touhou Utility": {"level":100,"ability":"Vampirism","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"hp":248,"df":108,"sp":152},"moves":["Brave Bird","Taunt","Strength Sap","Defog"]},
-		"Touhou Physical Attacker": {"level":100,"ability":"Vampirism","item":"Heavy-Duty Boots","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Crunch","Brave Bird","Sucker Punch","Taunt"]},
-		"Touhou Nasty Plot": {"level":100,"ability":"Vampirism","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Dark Pulse","Hurricane","Strength Sap","Nasty Plot"]}
+		"Nasty Plot": {"level":100,"ability":"Vampirism","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Dark Pulse","Hurricane","Strength Sap","Nasty Plot"]},
+		"Physical Attacker": {"level":100,"ability":"Vampirism","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Brave Bird","Crunch","Fire Fang","Sucker Punch"]}
 	},
 	"Rin Kaenbyou": {
-		"Touhou Lead": {"level":100,"ability":"Unburden","item":"Focus Sash","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Hex","Will-O-Wisp","Stealth Rock","Taunt"]},
-		"Touhou SubPass": {"level":100,"ability":"Infiltrator","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Flamethrower","Shadow Ball","Substitute","Baton Pass"]}
-	},
-	"Ringo": {
-		"Touhou Dango Recycler": {"level":100,"ability":"Dango Influence","item":"Sitrus Berry","nature":"Impish","evs":{"hp":252,"df":252,"sd":4},"moves":["Leaf Blade","Supercell Slam","Bulk Up","Recycle"]}
+		"Lead": {"level":100,"ability":"Infiltrator","item":"Focus Sash","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Overheat","Shadow Ball","Rapid Spin","Stealth Rock"]}
 	},
 	"Rumia": {
-		"Touhou Choice Item": {"level":100,"ability":"Dark Aura","item":"Choice Band","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Knock Off","Superpower","Play Rough","Pursuit"]},
-		"Touhou Bulk Up": {"level":100,"ability":"Dark Aura","item":"Leftovers","nature":"Careful","evs":{"hp":252,"sd":148,"sp":108},"moves":["Knock Off","Play Rough","Bulk Up","Moonlight"]}
+		"Choice Item": {"level":100,"ability":"Dark Aura","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Knock Off","Superpower","Play Rough","Pursuit"]}
 	},
 	"Sagume Kishin": {
-		"Touhou Defensive": {"level":100,"ability":"Immunity","item":"Heavy-Duty Boots","nature":"Calm","evs":{"hp":248,"sa":8,"sd":252},"ivs":{"at":0},"moves":["Oblivion Wing","Parting Shot","Stealth Rock","Moonlight"]}
+		"Defensive": {"level":100,"ability":"Contrary","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":248,"df":252,"sd":8},"ivs":{"at":0},"moves":["Oblivion Wing","Defog","Parting Shot","Roost"]}
 	},
 	"Saki Kurokuma": {
-		"Touhou Mixed Attacker": {"level":100,"ability":"No Guard","item":"Life Orb","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["High Jump Kick","Hurricane","Sucker Punch","Roost"]}
+		"Mixed Attacker": {"level":100,"ability":"No Guard","item":"Life Orb","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["High Jump Kick","Hurricane","Sucker Punch","Roost"]}
 	},
 	"Sakuya Izayoi": {
-		"Touhou Tidy Up": {"level":100,"ability":"Maid's Trick","item":"Leftovers","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Silver Dagger","Knock Off","Bitter Blade","Tidy Up"]}
+		"Tidy Up": {"level":100,"ability":"Own Tempo","item":"Life Orb","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Silver Dagger","Bitter Blade","Knock Off","Tidy Up"]}
 	},
 	"Sanae Kochiya": {
-		"Touhou Rain Setter": {"level":100,"ability":"Drizzle","item":"Damp Rock","nature":"Bold","evs":{"hp":248,"df":252,"sa":8},"ivs":{"at":0},"moves":["Surf","Hurricane","Thunder","Healing Wish"]}
+		"Choice Specs": {"level":100,"ability":"Drizzle","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Weather Ball","Hurricane","Thunder","Dazzling Gleam"]},
+		"Rain Setter": {"level":100,"ability":"Drizzle","item":"Damp Rock","nature":"Bold","evs":{"hp":248,"df":252,"sa":8},"ivs":{"at":0},"moves":["Surf","Hurricane","Wish","Protect"]}
 	},
 	"Sannyo Komakusa": {
-		"Touhou Defensive": {"level":100,"ability":"White Smoke","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":248,"df":252,"sd":8},"ivs":{"at":0},"moves":["Flamethrower","Draco Meteor","Corrosive Gas","Recover"]}
-	},
-	"Satono Nishida": {
-		"Touhou Pivot": {"level":100,"ability":"Wandering Spirit","item":"Assault Vest","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["High Jump Kick","Spirit Break","Throat Chop","U-turn"]}
-	},
-	"Satori Komeiji": {
-		"Touhou Cheese Wincon": {"level":100,"ability":"Recollection","item":"Leftovers","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Barrier","Amnesia","Stored Power","Substitute"]}
+		"Defensive": {"level":100,"ability":"Black Smoke","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":248,"df":252,"sd":8},"ivs":{"at":0},"moves":["Flamethrower","Draco Meteor","Nerve Poison","Recover"]}
 	},
 	"Seiga Kaku": {
-		"Touhou Nasty Plot": {"level":100,"ability":"Infiltrator","item":"Life Orb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Dark Pulse","Thunderbolt","Fire Blast","Nasty Plot"]},
-		"Touhou Revival Blessing": {"level":100,"ability":"Infiltrator","item":"Heavy-Duty Boots","nature":"Timid","evs":{"hp":248,"sa":8,"sp":252},"moves":["Dark Pulse","U-turn","Healing Wish","Revival Blessing"]}
-	},
-	"Seija Kijin": {
-		"Touhou Special Attacker": {"level":100,"ability":"Contrary","item":"Assault Vest","nature":"Timid","evs":{"df":4,"sa":252,"sp":252},"moves":["Dark Pulse","Overheat","Close Combat","Knock Off"]}
+		"Revival Blessing": {"level":100,"ability":"Infiltrator","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Dark Pulse","Fire Blast","U-turn","Revival Blessing"]}
 	},
 	"Seiran": {
-		"Touhou Focus Energy": {"level":100,"ability":"Sniper","item":"Scope Lens","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["Esper Wing","Steel Beam","Hammer Arm","Focus Energy"]}
-	},
-	"Sekibanki": {
-		"Touhou Pivot": {"level":100,"ability":"Intimidate","item":"Leftovers","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Hex","Mystical Fire","Will-O-Wisp","Parting Shot"]}
+		"Focus Energy": {"level":100,"ability":"Sniper","item":"Scope Lens","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Esper Wing","Flash Cannon","Thunderbolt","Focus Blast"]}
 	},
 	"Shinmyoumaru Sukuna": {
-		"Touhou Offensive Spikes": {"level":100,"ability":"Grow Bigger","item":"Leftovers","nature":"Adamant","evs":{"hp":248,"at":216,"sp":44},"moves":["Gigaton Hammer","Spirit Break","Thunder Punch","Spikes"]},
-		"Touhou 4 Attacks": {"level":100,"ability":"Grow Bigger","item":"Life Orb","nature":"Adamant","evs":{"hp":212,"at":252,"sp":44},"moves":["Gigaton Hammer","Ice Hammer","Thunder Punch","Superpower"]},
-		"Touhou Defensive": {"level":100,"ability":"Grow Bigger","item":"Leftovers","nature":"Careful","evs":{"hp":252,"at":4,"sd":252},"moves":["Spirit Break","Encore","Wish","Protect"]}
+		"Bulky Spikes": {"level":100,"ability":"Grow Bigger","item":"Leftovers","nature":"Adamant","evs":{"hp":248,"at":216,"sp":44},"moves":["Gigaton Hammer","Spirit Break","Protect","Spikes"]},
+		"Life Orb": {"level":100,"ability":"Grow Bigger","item":"Life Orb","nature":"Adamant","evs":{"hp":172,"at":252,"sp":84},"moves":["Gigaton Hammer","Spirit Break","Ice Hammer","Sacred Sword"]}
 	},
 	"Shion Yorigami": {
-		"Touhou Calm Mind": {"level":100,"ability":"Cursed Body","item":"Colbur Berry","nature":"Modest","evs":{"df":4,"sa":252,"sp":252},"ivs":{"at":0},"moves":["Malignant Chain","Shadow Ball","Calm Mind","Recover"]}
+		"Calm Mind": {"level":100,"ability":"Cursed Body","item":"Black Sludge","nature":"Modest","evs":{"df":4,"sa":252,"sp":252},"ivs":{"at":0},"moves":["Malignant Chain","Shadow Ball","Calm Mind","Recover"]},
+		"Assault Vest": {"level":100,"ability":"Cursed Body","item":"Assault Vest","nature":"Modest","evs":{"hp":172,"sa":252,"sp":84},"moves":["Malignant Chain","Shadow Ball","Fire Blast","U-turn"]}
 	},
 	"Shizuha Aki": {
-		"Touhou All-Out Attacker": {"level":100,"ability":"Wind Rider","item":"Life Orb","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Grav Apple","High Jump Kick","Ice Punch","Knock Off"]}
+		"All-Out Attacker": {"level":100,"ability":"Wind Rider","item":"Choice Specs","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["Leaf Storm","Heat Wave","Bleakwind Storm","U-turn"]}
 	},
 	"Shou Toramaru": {
-		"Touhou Mixed Attacker?": {"level":100,"ability":"Pressure","item":"Jeweled Pagoda","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["Dazzling Gleam","Volt Switch","Spirit Break","Super Fang"]}
+		"Paradance": {"level":100,"ability":"Pressure","item":"Jeweled Pagoda","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Spirit Break","Zing Zap","Swords Dance","Thunder Wave"]}
 	},
 	"Soga no Tojiko": {
-		"Touhou Choice Specs": {"level":100,"ability":"Levitate","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Thunderbolt","Shadow Ball","Volt Switch","Psychic Noise"]},
-		"Touhou Calm Mind": {"level":100,"ability":"Levitate","item":"Life Orb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Thunderbolt","Shadow Ball","Calm Mind","Pain Split"]}
-	},
-	"Son Biten": {
-		"Touhou Special Attacker": {"level":100,"ability":"Magic Guard","item":"Life Orb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Focus Blast","Bleakwind Storm","Psychic Noise","Vacuum Wave"]}
+		"Choice Specs": {"level":100,"ability":"Levitate","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Thunderbolt","Shadow Ball","Volt Switch","Psychic Noise"]},
+		"Calm Mind": {"level":100,"ability":"Levitate","item":"Life Orb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Thunderbolt","Shadow Ball","Calm Mind","Pain Split"]}
 	},
 	"Star Sapphire": {
-		"Touhou Choice Specs": {"level":100,"ability":"Pixilate","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Tera Starstorm","Psychic Noise","Aura Sphere","Trick"]}
-	},
-	"Suika Ibuki": {
-		"Touhou Assault Vest": {"level":100,"ability":"Misty Surge","item":"Assault Vest","nature":"Adamant","evs":{"hp":208,"at":160,"sp":140},"moves":["Earthquake","Close Combat","Flare Blitz","Stone Edge"]},
-		"Touhou Bulk Up": {"level":100,"ability":"Misty Surge","item":"Misty Seed","nature":"Adamant","evs":{"hp":208,"at":160,"sp":140},"moves":["Earthquake","Drain Punch","Flare Blitz","Bulk Up"]}
-	},
-	"Sumireko Usami": {
-		"Touhou Choice Item": {"level":100,"ability":"Levitate","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Psystrike","Ice Beam","Focus Blast","U-turn"]}
-	},
-	"Sunny Milk": {
-		"Touhou Pivot": {"level":100,"ability":"Dazzling","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Flare Blitz","Play Rough","U-turn","Encore"]}
+		"Choice Specs": {"level":100,"ability":"Pixilate","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"moves":["Tera Starstorm","Psychic Noise","U-turn","Trick"]}
 	},
 	"Suwako Moriya": {
-		"Touhou Pivot": {"level":100,"ability":"Earth Eater","item":"Leftovers","nature":"Sassy","evs":{"hp":252,"df":4,"sd":252},"moves":["Scald","Earthquake","U-turn","Stealth Rock"]}
+		"Specially Defensive": {"level":100,"ability":"Earth Eater","item":"Leftovers","nature":"Sassy","evs":{"hp":252,"df":4,"sd":252},"moves":["Scald","U-turn","Toxic","Stealth Rock"]},
+		"Physically Defensive": {"level":100,"ability":"Earth Eater","item":"Leftovers","nature":"Relaxed","evs":{"hp":252,"df":252,"sd":4},"moves":["Scald","Earthquake","U-turn","Stealth Rock"]}
 	},
 	"Takane Yamashiro": {
-		"Touhou Pivot": {"level":100,"ability":"Pickpocket","item":"Rocky Helmet","nature":"Bold","evs":{"hp":248,"df":252,"sd":8},"moves":["Leaf Storm","Surf","U-turn","Synthesis"]}
+		"Pivot": {"level":100,"ability":"Pickpocket","item":"Rocky Helmet","nature":"Bold","evs":{"hp":252,"df":252,"sa":4},"moves":["Leaf Storm","Surf","U-turn","Synthesis"]}
 	},
 	"Tenshi Hinanawi": {
-		"Touhou Tank": {"level":100,"ability":"Sword of Hisou","item":"Hard Stone","nature":"Adamant","evs":{"hp":212,"at":252,"sp":44},"moves":["Mighty Cleave","Earthquake","Stealth Rock","Morning Sun"]}
-	},
-	"Tewi Inaba": {
-		"Touhou Revenge Killer": {"level":100,"ability":"Huge Power","item":"Silk Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Return","Play Rough","Fake Out","Spikes"]}
+		"Defensive": {"level":100,"ability":"Sword of Hisou","item":"Leftovers","nature":"Careful","evs":{"hp":252,"df":4,"sd":252},"moves":["Mighty Cleave","Earthquake","Stealth Rock","Morning Sun"]}
 	},
 	"Toyosatomimi no Miko": {
-		"Touhou Rapid Spin": {"level":100,"ability":"Soundproof","item":"Heavy-Duty Boots","nature":"Hasty","evs":{"at":4,"sa":252,"sp":252},"moves":["Close Combat","Alluring Voice","Rapid Spin","Morning Sun"]}
+		"Swords Dance": {"level":100,"ability":"Telepathy","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Spirit Break","Rapid Spin","Swords Dance"]},
+		"Assault Vest": {"level":100,"ability":"Soundproof","item":"Assault Vest","nature":"Jolly","evs":{"at":252,"df":4,"sp":252},"moves":["Close Combat","Spirit Break","Psychic Noise","Rapid Spin"]}
 	},
-	"Tsukasa Kudamaki": {
-		"Touhou Prankster": {"level":100,"ability":"Prankster","item":"Heavy-Duty Boots","nature":"Timid","evs":{"hp":252,"sa":4,"sp":252},"ivs":{"at":0},"moves":["Hex","Will-O-Wisp","Baton Pass","Substitute"]}
-	},
-	"Urumi Ushizaki": {
-		"Touhou Gravity Setter": {"level":100,"ability":"Heavy Stone","item":"Heavy-Duty Boots","nature":"Impish","evs":{"hp":248,"df":252,"sd":8},"moves":["Flip Turn","Earthquake","Stealth Rock","Milk Drink"]}
+	"Ubame Chirizuka": {
+		"Choice Band": {"level":100,"ability":"Mold Breaker","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Headlong Rush","Stone Edge","Waterfall","U-turn"]},
+		"Pivot": {"level":100,"ability":"Mold Breaker","item":"Soft Sand","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Headlong Rush","Stone Edge","U-turn","Stealth Rock"]}
 	},
 	"Utsuho Reiuji": {
-		"Touhou Defensive": {"level":100,"ability":"Klutz","item":"","nature":"Impish","evs":{"hp":248,"df":252,"sd":8},"moves":["Brave Bird","Overheat","Taunt","Roost"]},
-		"Touhou Offensive": {"level":100,"ability":"Klutz","item":"","nature":"Naive","evs":{"at":4,"sa":252,"sp":252},"moves":["Brave Bird","Fusion Flare","Dazzling Gleam","Taunt"]}
+		"Defensive": {"level":100,"ability":"Klutz","item":"","nature":"Impish","evs":{"hp":248,"df":252,"sd":8},"moves":["Brave Bird","Overheat","Taunt","Roost"]},
+		"Offensive": {"level":100,"ability":"Klutz","item":"","nature":"Naive","evs":{"at":180,"sa":76,"sp":252},"moves":["Brave Bird","Fusion Flare","Dazzling Gleam","Roost"]}
 	},
 	"VIVIT": {
-		"Touhou Booster Energy": {"level":100,"ability":"Cactus Drive","item":"Booster Energy","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Missile","Double Shock","Power Whip","U-turn"]},
-		"Touhou Choice Specs": {"level":100,"ability":"Cactus Drive","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Flash Cannon","Volt Switch","Energy Ball","Overheat"]}
+		"Life Orb": {"level":100,"ability":"Cactus Drive","item":"Life Orb","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Missile","Double Shock","Power Whip","U-turn"]},
+		"Booster Utility": {"level":100,"ability":"Cactus Drive","item":"Booster Energy","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Missile","Double Shock","U-turn","Defog"]}
 	},
 	"Wakasagihime": {
-		"Touhou Swift Swim Sweeper": {"level":100,"ability":"Swift Swim","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"moves":["Water Spout","Ice Beam","Hydro Pump","Flip Turn"]}
+		"Rain Abuser": {"level":100,"ability":"Swift Swim","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"moves":["Water Spout","Hydro Pump","Ice Beam","Flip Turn"]}
+	},
+	"Watatsuki no Toyohime": {
+		"Pivot": {"level":100,"ability":"Water Veil","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"ivs":{"at":0},"moves":["Surf","Defog","Lunar Blessing","Teleport"]},
+		"Meteor Beam": {"level":100,"ability":"Water Veil","item":"Power Herb","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Hydro Pump","Aeroblast","Moonblast","Meteor Beam"]}
+	},
+	"Watatsuki no Yorihime": {
+		"Double Stance": {"level":100,"ability":"Inner Focus","item":"Life Orb","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Drain Punch","Leaf Blade","Invoke Amaterasu","Invoke Honoikazuchi"]}
 	},
 	"Yamame Kurodani": {
-		"Touhou All-Out Attacker": {"level":100,"ability":"Stakeout","item":"Heavy-Duty Boots","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["U-turn","Gunk Shot","Knock Off","First Impression"]},
-		"Touhou Lead": {"level":100,"ability":"Dexterity","item":"Focus Sash","nature":"Jolly","evs":{"hp":4,"at":252,"sp":252},"moves":["Gunk Shot","Stealth Rock","Sticky Web","Taunt"]}
-	},
-	"Yatsuhashi Tsukumo": {
-		"Touhou Offensive Calm Mind": {"level":100,"ability":"Motor Drive","item":"Heavy-Duty Boots","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Thunder Cage","Fire Blast","Hyper Voice","Calm Mind"]}
-	},
-	"Yoshika Miyako": {
-		"Touhou Bulk Up": {"level":100,"ability":"Heal by Desire","item":"Heavy-Duty Boots","nature":"Impish","evs":{"hp":252,"df":252,"sd":4},"moves":["Poison Jab","Knock Off","Bulk Up","Recover"]}
+		"Sticky Web": {"level":100,"ability":"Dexterity","item":"Focus Sash","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["U-turn","Gunk Shot","Sticky Web","Taunt"]},
+		"Pivot": {"level":100,"ability":"Stakeout","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["First Impression","Gunk Shot","Knock Off","U-turn"]}
 	},
 	"Youmu Konpaku": {
-		"Touhou Snow Support": {"level":100,"ability":"Bulletproof","item":"Icy Rock","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Sacred Sword","Shadow Claw","Ice Spinner","Chilly Reception"]},
-		"Touhou Choice Band": {"level":100,"ability":"Bulletproof","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Sacred Sword","Shadow Claw","Ice Spinner","Chilly Reception"]}
+		"Choice Band": {"level":100,"ability":"Bulletproof","item":"Choice Band","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Shadow Claw","Sacred Sword","Ice Spinner","U-turn"]},
+		"Life Orb": {"level":100,"ability":"Bulletproof","item":"Life Orb","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Sacred Sword","Shadow Claw","Ice Spinner","Chilly Reception"]}
 	},
 	"Yukari Yakumo": {
-		"Touhou Choice Scarf": {"level":100,"ability":"Intimidate","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Extrasensory","Dark Pulse","Earth Power","Switcheroo"]},
-		"Touhou Defensive": {"level":100,"ability":"Intimidate","item":"Leftovers","nature":"Bold","evs":{"hp":252,"df":176,"sp":80},"moves":["Extrasensory","Knock Off","Earth Power","Glare"]},
-		"Touhou Choice Specs": {"level":100,"ability":"Intimidate","item":"Choice Specs","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Extrasensory","Dark Pulse","Earth Power","Bug Buzz"]},
-		"Touhou Pivot": {"level":100,"ability":"Intimidate","item":"Heavy-Duty Boots","nature":"Bold","evs":{"hp":252,"df":176,"sp":80},"ivs":{"at":0},"moves":["Dark Pulse","Future Sight","Glare","Teleport"]}
+		"Choice Specs": {"level":100,"ability":"Intimidate","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Extrasensory","Dark Pulse","Earth Power","Steel Beam"]}
 	},
 	"Yuugi Hoshiguma": {
-		"Touhou Choice Band": {"level":100,"ability":"Sand Stream","item":"Choice Band","nature":"Adamant","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Stone Edge","Glaive Rush","Earthquake"]}
+		"Choice Item": {"level":100,"ability":"Sand Stream","item":"Choice Scarf","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Close Combat","Stone Edge","Surging Strikes","Glaive Rush"]}
 	},
 	"Yuuka Kazami": {
-		"Touhou RestTalk": {"level":100,"ability":"Overgrow","item":"Leftovers","nature":"Careful","evs":{"hp":252,"at":4,"sd":252},"moves":["Power Whip","Bulk Up","Rest","Sleep Talk"]}
-	},
-	"Yuuma Toutetsu": {
-		"Touhou Trapper": {"level":100,"ability":"Stamina","item":"Leftovers","nature":"Impish","evs":{"hp":252,"df":252,"sd":4},"moves":["Crunch","Whirlpool","Taunt","Toxic"]}
+		"Assault Vest": {"level":100,"ability":"Flower Veil","item":"Assault Vest","nature":"Brave","evs":{"hp":252,"at":252,"sa":4},"moves":["Power Whip","Headlong Rush","Temper Flare","Fleur Cannon"]},
+		"Bulk Up": {"level":100,"ability":"Flower Veil","item":"Leftovers","nature":"Careful","evs":{"hp":252,"df":4,"sd":252},"moves":["Power Whip","Headlong Rush","Temper Flare","Bulk Up"]}
 	},
 	"Yuyuko Saigyouji": {
-		"Touhou SubSeed": {"level":100,"ability":"Netherworld's Spring","item":"Leftovers","nature":"Modest","evs":{"hp":212,"sa":252,"sp":44},"ivs":{"at":0},"moves":["Astral Barrage","Moonblast","Substitute","Leech Seed"]},
-		"Touhou Choice Specs": {"level":100,"ability":"Netherworld's Spring","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Astral Barrage","Moonblast","Giga Drain","Draining Kiss"]}
+		"Choice Specs": {"level":100,"ability":"Netherworld's Spring","item":"Choice Specs","nature":"Modest","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Astral Barrage","Moonblast","Giga Drain","Psychic Noise"]},
+		"SubSeed": {"level":100,"ability":"Netherworld's Spring","item":"Leftovers","nature":"Modest","evs":{"df":4,"sa":252,"sp":252},"ivs":{"at":0},"moves":["Astral Barrage","Moonblast","Substitute","Leech Seed"]}
 	},
 	"Zanmu Nippaku": {
-		"Touhou Swords Dance": {"level":100,"ability":"Void","item":"Leftovers","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Wicked Blow","Earthquake","Flame Charge","Swords Dance"]}
-	}
+		"Swords Dance": {"level":100,"ability":"Void","item":"Roseli Berry","nature":"Jolly","evs":{"at":252,"sd":4,"sp":252},"moves":["Wicked Blow","Earthquake","Flame Charge","Swords Dance"]}
+	},
 };

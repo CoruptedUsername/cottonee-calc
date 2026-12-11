@@ -37,7 +37,7 @@ function endsWith(string, target) {
 
 var LEGACY_STATS_RBY = ["hp", "at", "df", "sl", "sp"];
 var LEGACY_STATS_GSC = ["hp", "at", "df", "sa", "sd", "sp"];
-var LEGACY_STATS = [LEGACY_STATS_GSC, LEGACY_STATS_RBY, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC]; // NewGenChange
+var LEGACY_STATS = [LEGACY_STATS_GSC, LEGACY_STATS_RBY, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC]; // NewGenChange
 var HIDDEN_POWER_REGEX = /Hidden Power (\w*)/;
 
 var CALC_STATUS = {
@@ -73,7 +73,7 @@ if (gen === 13) {
 var terrainType;
 var terrains = {};
 if (gen === 23) {
-	terrainType = "'terrain2'";
+	terrainType = '"terrain2"';
 	terrains.electric = "#electric2";
 	terrains.fishing = "#fishing2";
 	terrains.frigid = "#frigid2";
@@ -81,7 +81,7 @@ if (gen === 23) {
 	terrains.misty = "#misty2";
 	terrains.psychic = "#psychic2";
 } else {
-	terrainType = "'terrain'";
+	terrainType = '"terrain"';
 	terrains.electric = "#electric";
 	terrains.grassy = "#grassy";
 	terrains.misty = "#misty";
@@ -100,6 +100,7 @@ var weathers = {
 	cold: "",
 	grave: "",
 	acid: "",
+	meteor: "",
 	strongsun: "",
 	strongrain: "",
 	strongwinds: "",
@@ -152,6 +153,18 @@ if (gen === 23) {
 	weathers.strongwinds = "#strong-winds-mh"; weatherNames.strongwinds = "Strong Winds";
 	weathers.strongsand = "#dust-devil-mh"; weatherNames.strongsand = "Dust Devil";
 	weathers.strongcold = "#absolute-zero-mh"; weatherNames.strongcold = "Absolute Zero";
+} else if (gen === 28) {
+	weatherType = "'weather-pubdom'";
+	weatherType2 = "'.weather-pubdom'";
+	weathers.clear = "#clear-pubdom"; weatherNames.clear = "Clear";
+	weathers.sun = "#sun-pubdom"; weatherNames.sun = "Sun";
+	weathers.rain = "#rain-pubdom"; weatherNames.rain = "Rain";
+	weathers.sand = "#sand-pubdom"; weatherNames.sand = "Sand";
+	weathers.cold = "#snow-pubdom"; weatherNames.cold = "Snow";
+	weathers.meteor = "#meteor-pubdom"; weatherNames.meteor = "Meteor";
+	weathers.strongsun = "#harsh-sunshine-pubdom"; weatherNames.strongsun = "Harsh Sunshine";
+	weathers.strongrain = "#heavy-rain-pubdom"; weatherNames.strongrain = "Heavy Rain";
+	weathers.strongwinds = "#strong-winds-pubdom"; weatherNames.strongwinds = "Strong Winds";
 } else if (gen in snowGens) {
 	weatherType = "'weather'";
 	weatherType2 = "'.weather'";
@@ -181,6 +194,13 @@ if (gen === 23) {
 	weathers.sun = "#sun-nocold"; weatherNames.sun = "Sun";
 	weathers.rain = "#rain-nocold"; weatherNames.rain = "Rain";
 	weathers.sand = "#sand-nocold"; weatherNames.sand = "Sand";
+}
+
+var stealthRockType;
+if (gen === 28) {
+	stealthRockType = ['#srL-pubdom', '#srR-pubdom'];
+} else {
+	stealthRockType = ['#srL', '#srR'];
 }
 
 function legacyStatToStat(st) {
@@ -500,7 +520,7 @@ $(".ability").bind("keyup change", function () {
 	checkRivalry(ability);
 
 	var boostedStat = $(this).closest(".poke-info").find(".boostedStat");
-	if (['Air Drive', 'Ancient Marble', 'Cactus Drive', 'Heavy Drive', 'Jade Drive', 'Jelly-Filled Drive', 'Magic Drive', 'Phantom Drive', 'Protoavian', 'Protolithos', 'Protoneuron', 'Protopyre', 'Protorefraction', 'Protosynthesis', 'Prototoxin', 'Quark Drive', 'Toxic Drive', 'Wind Drive', 'Protostasis'].includes(ability)) {
+	if (['Air Drive', 'Ancient Marble', 'Cactus Drive', 'Heavy Drive', 'Jade Drive', 'Jelly-Filled Drive', 'Magic Drive', 'Phantom Drive', 'Protoavian', 'Protolithos', 'Protoneuron', 'Protopyre', 'Protorefraction', 'Protosynthesis', 'Prototoxin', 'Quark Drive', 'Toxic Drive', 'Wind Drive', 'Protostasis', 'Protosandthesis'].includes(ability)) {
 		boostedStat.show();
 		autosetQP($(this).closest(".poke-info"));
 	} else {
@@ -542,7 +562,7 @@ $(".ability").bind("keyup change", function () {
 });
 
 function autosetQP(pokemon) {
-	var currentWeather = $("input:radio[name=" + weatherType + "]:checked").val();
+	var currentWeather = $("input:radio[name=" + weatherType + "]:checked").val() || "No Weather";
 	var currentTerrain = $("input:checkbox[name=" + terrainType + "]:checked").val() || "No terrain";
 
 	var item = pokemon.find(".item").val();
@@ -551,12 +571,16 @@ function autosetQP(pokemon) {
 	var status = pokemon.find(statusType).val();
 	var tailwind = pokemon.find(".tailwind").val();
 
+	console.log(currentWeather);
+	console.log("hi");
+
 	if (!boostedStat || boostedStat === "auto") {
 		if (
 			(item === "Booster Energy") ||
 			(['Ancient Marble', 'Protoavian', 'Protolithos', 'Protoneuron', 'Protopyre', 'Protorefraction', 'Protosynthesis', 'Prototoxin'].includes(ability) && currentWeather === "Sun") ||
 			(['Air Drive', 'Heavy Drive', 'Jade Drive', 'Jelly-Filled Drive', 'Magic Drive', 'Phantom Drive', 'Quark Drive', 'Toxic Drive', 'Wind Drive'].includes(ability) && currentTerrain === "Electric") ||
 			(['Protostasis'].includes(ability) && currentWeather === "Snow") ||
+			(['Protosandthesis'].includes(ability) && currentWeather === "Sand") ||
 			(ability === "Cactus Drive" && currentTerrain === "Grassy") ||
 			(ability === "Prototoxin" && ["Poisoned", "Badly Poisoned"].includes(status)) ||
 			(ability === "Wind Drive" && tailwind)
@@ -602,7 +626,10 @@ $("#p1 .ability").bind("keyup change", function () {
 	autosetBiosynthesis($(this).closest(".poke-info"));
 });
 
-$("input[name=" + weatherType + "]").change(function () {
+console.log(weatherType);
+
+$('input[type="radio"][name*="weather"]').on('change', function() {
+	console.log("hi weather");
 	var allPokemon = $('.poke-info');
 	allPokemon.each(function () {
 		autosetQP($(this));
@@ -612,6 +639,7 @@ $("input[name=" + weatherType + "]").change(function () {
 var lastManualWeather = "";
 var lastAutoWeather = ["", ""];
 function autosetWeather(ability, i) {
+	console.log("hi weather2");
 
 	if ($('.locked-weather').length) {
 		return;
@@ -632,6 +660,7 @@ function autosetWeather(ability, i) {
 	case "Drizzle":
 	case "Stormy Sight":
 	case "Original Sea":
+	case "Cooling System":
 		lastAutoWeather[i] = weatherNames.rain;
 		$(weathers.rain).prop("checked", true);
 		break;
@@ -655,6 +684,7 @@ function autosetWeather(ability, i) {
 		break;
 	case "Delta Stream":
 	case "Dragon's Gale":
+	case "Deja Vu":
 		lastAutoWeather[i] = weatherNames.strongwinds;
 		$(weathers.strongwinds).prop("checked", true);
 		break;
@@ -675,6 +705,10 @@ function autosetWeather(ability, i) {
 		lastAutoWeather[i] = weatherNames.grave;
 		$(weathers.grave).prop("checked", true);
 		break;
+	case "Starfall":
+		lastAutoWeather[i] = weatherNames.meteor;
+		$(weathers.meteor).prop("checked", true);
+		break;
 	default:
 		lastAutoWeather[i] = "";
 		var newWeather = lastAutoWeather[1 - i] !== "" ? lastAutoWeather[1 - i] : "";
@@ -684,6 +718,7 @@ function autosetWeather(ability, i) {
 }
 
 $("input[name=" + terrainType + "]").change(function () {
+	console.log("hi terrain");
 	var allPokemon = $('.poke-info');
 	allPokemon.each(function () {
 		autosetQP($(this));
@@ -986,7 +1021,7 @@ $(".item").change(function () {
 });
 
 function smogonAnalysis(pokemonName) { // NewGenChange
-	var generation = ["champions", "rb", "gs", "rs", "dp", "bw", "xy", "sm", "ss", "sv", "js", "bwyb", "th", "mh", "sbs", "ts", "pm", "dnu", "bca", "bcc", "fevgc", "mmm4", "megasr", "if", "fesv", 'bcd', 'glace', 'tm'][gen];
+	var generation = ["champions", "rb", "gs", "rs", "dp", "bw", "xy", "sm", "ss", "sv", "js", "bwyb", "th", "mh", "sbs", "ts", "pm", "dnu", "bca", "bcc", "fevgc", "mmm4", "megasr", "if", "fesv", 'bcd', 'glace', 'tm', 'pubdom'][gen];
 	if (pokemonName === "Aegislash-Shield" || pokemonName === "Aegislash-Both") pokemonName = "Aegislash";
 	return "https://smogon.com/dex/" + generation + "/pokemon/" + pokemonName.toLowerCase() + "/";
 }
@@ -1705,7 +1740,8 @@ function createField() {
 	var isWonderRoom = $("#wonderroom").prop("checked");
 	var isGravity = $(gravityType).prop("checked");
 	var isRuststorm = $("#ruststorm").prop("checked");
-	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
+	var isSR = [$(stealthRockType[0]).prop("checked"), $(stealthRockType[1]).prop("checked")];
+	var is24kLabubu = [$("#24klL-pubdom").prop("checked") && gen === 28, $("24klR-pubdom").prop("checked") && gen === 28];
 	var weather = $("input:radio[name=" + weatherType + "]:checked").val();
 	var spikes;
 	if (gen === 2) {
@@ -1750,6 +1786,7 @@ function createField() {
 		return new calc.Side({
 			spikes: spikes[i],
 			isSR: isSR[i],
+			is24kLabubu: is24kLabubu[i],
 			steelsurge: steelsurge[i],
 			vinelash: vinelash[i],
 			wildfire: wildfire[i],
@@ -1893,6 +1930,7 @@ var GENERATION = {
 	'25': 25, 'bcd': 25,
 	'26': 26, 'glace': 26,
 	'27': 27, 'tm': 27,
+	'28': 28, 'pubdom': 28,
 }; // NewGenChange
 
 var SETDEX = [
@@ -1910,7 +1948,7 @@ var SETDEX = [
 	typeof SETDEX_BWYB === 'undefined' ? {} : SETDEX_BWYB,
 	typeof SETDEX_TH === 'undefined' ? {} : SETDEX_TH,
 	typeof SETDEX_MH === 'undefined' ? {} : SETDEX_MH,
-	{},
+	typeof SETDEX_SBS === 'undefined' ? {} : SETDEX_SBS,
 	{},
 	typeof SETDEX_PM === 'undefined' ? {} : SETDEX_PM,
 	typeof SETDEX_DNU === 'undefined' ? {} : SETDEX_DNU,
@@ -1923,7 +1961,8 @@ var SETDEX = [
 	{},
 	typeof SETDEX_BCD === 'undefined' ? {} : SETDEX_BCD,
 	typeof SETDEX_GLACE === 'undefined' ? {} : SETDEX_GLACE,
-	typeof SETDEX_TM === 'undefined' ? {} : SETDEX_TM
+	typeof SETDEX_TM === 'undefined' ? {} : SETDEX_TM,
+	typeof SETDEX_PUBDOM === 'undefined' ? {} : SETDEX_PUBDOM,
 ]; // NewGenChange
 
 /*
@@ -2017,6 +2056,7 @@ var RANDDEX = [
 	GEN9RANDSETS, // BC Meta D
 	GEN9RANDSETS, // Glacemons
 	GEN9RANDSETS, // Teramax
+	GEN9RANDSETS, // Public Domain
 	{},
 ]; // NewGenChange
 var gen, genWasChanged, notation, pokedex, setdex, randdex, typeChart, moves, abilities, items, calcHP, calcStat, GENERATION;
@@ -2053,7 +2093,7 @@ $(".gen").change(function () {
 		terrains.psychic = "#psychic";
 	}
 	if (gen === 23) {
-		weatherType = "'weather-if'";
+		weatherType = '"weather-if"';
 		weathers.clear = "#clear-if"; weatherNames.clear = "Clear";
 		weathers.sun = "#sun-if"; weatherNames.sun = "Sun";
 		weathers.rain = "#rain-if"; weatherNames.rain = "Rain";
@@ -2062,7 +2102,7 @@ $(".gen").change(function () {
 		weathers.grave = "#grave-if"; weatherNames.grave = "Grave";
 		weathers.acid = "#acid-if"; weatherNames.acid = "Acid";
 	} else if (gen === 14) {
-		weatherType = "'weather-sbs'";
+		weatherType = '"weather-sbs"';
 		weathers.clear = "#clear-sbs"; weatherNames.clear = "Clear";
 		weathers.sun = "#sun-sbs"; weatherNames.sun = "Sun";
 		weathers.rain = "#rain-sbs"; weatherNames.rain = "Rain";
@@ -2070,7 +2110,7 @@ $(".gen").change(function () {
 		weathers.cold = "#snow-sbs"; weatherNames.cold = "Snow";
 		weathers.strongwinds = "#strong-winds-sbs"; weatherNames.strongwinds = "Strong Winds";
 	} else if (gen === 13) {
-		weatherType = "'weather-mh'";
+		weatherType = '"weather-mh"';
 		weathers.clear = "#clear-mh"; weatherNames.clear = "Clear";
 		weathers.sun = "#sun-mh"; weatherNames.sun = "Sun";
 		weathers.rain = "#rain-mh"; weatherNames.rain = "Rain";
@@ -2081,8 +2121,19 @@ $(".gen").change(function () {
 		weathers.strongwinds = "#strong-winds-mh"; weatherNames.strongwinds = "Strong Winds";
 		weathers.strongsand = "#dust-devil-mh"; weatherNames.strongsand = "Dust Devil";
 		weathers.strongcold = "#absolute-zero-mh"; weatherNames.strongcold = "Absolute Zero";
+	} else if (gen === 28) {
+		weatherType = '"weather-pubdom"';
+		weathers.clear = "#clear-pubdom"; weatherNames.clear = "Clear";
+		weathers.sun = "#sun-pubdom"; weatherNames.sun = "Sun";
+		weathers.rain = "#rain-pubdom"; weatherNames.rain = "Rain";
+		weathers.sand = "#sand-pubdom"; weatherNames.sand = "Sand";
+		weathers.cold = "#snow-pubdom"; weatherNames.cold = "Snow";
+		weathers.meteor = "#meteor-pubdom"; weatherNames.meteor = "Meteor";
+		weathers.strongsun = "#harsh-sunshine-pubdom"; weatherNames.strongsun = "Harsh Sunshine";
+		weathers.strongrain = "#heavy-rain-pubdom"; weatherNames.strongrain = "Heavy Rain";
+		weathers.strongwinds = "#strong-winds-pubdom"; weatherNames.strongwinds = "Strong Winds";
 	} else if (snowGens.includes(gen)) {
-		weatherType = "'weather'";
+		weatherType = '"weather"';
 		weathers.clear = "#clear"; weatherNames.clear = "Clear";
 		weathers.sun = "#sun"; weatherNames.sun = "Sun";
 		weathers.rain = "#rain"; weatherNames.rain = "Rain";
@@ -2092,7 +2143,7 @@ $(".gen").change(function () {
 		weathers.strongrain = "#heavy-rain"; weatherNames.strongsun = "Heavy Rain";
 		weathers.strongwinds = "#strong-winds"; weatherNames.strongsun = "Strong Winds";
 	} else if (hailGens.includes(gen)) {
-		weatherType = "'weather-hail'";
+		weatherType = '"weather-hail"';
 		weathers.clear = "#clear-hail"; weatherNames.clear = "Clear";
 		weathers.sun = "#sun-hail"; weatherNames.sun = "Sun";
 		weathers.rain = "#rain-hail"; weatherNames.rain = "Rain";
@@ -2102,11 +2153,16 @@ $(".gen").change(function () {
 		weathers.strongrain = "#heavy-rain-hail"; weatherNames.strongsun = "Heavy Rain";
 		weathers.strongwinds = "#strong-winds-hail"; weatherNames.strongsun = "Strong Winds";
 	} else {
-		weatherType = "'weather-nocold'";
+		weatherType = '"weather-nocold"';
 		weathers.clear = "#clear-nocold"; weatherNames.clear = "Clear";
 		weathers.sun = "#sun-nocold"; weatherNames.sun = "Sun";
 		weathers.rain = "#rain-nocold"; weatherNames.rain = "Rain";
 		weathers.sand = "#sand-nocold"; weatherNames.sand = "Sand";
+	}
+	if (gen === 28) {
+		stealthRockType = ['#srL-pubdom', '#srR-pubdom'];
+	} else {
+		stealthRockType = ['#srL', '#srR'];
 	}
 	var params = new URLSearchParams(window.location.search);
 	if (gen === 19) {
@@ -2189,8 +2245,8 @@ function clearField() {
 	$(gravityType).prop("checked", false);
 	$("#magicroom").prop("checked", false);
 	$("#wonderroom").prop("checked", false);
-	$("#srL").prop("checked", false);
-	$("#srR").prop("checked", false);
+	$(stealthRockType[0]).prop("checked", false);
+	$(stealthRockType[1]).prop("checked", false);
 	$("#spikesL0").prop("checked", true);
 	$("#spikesR0").prop("checked", true);
 	$("#gscSpikesL").prop("checked", false);

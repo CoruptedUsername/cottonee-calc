@@ -883,8 +883,17 @@ const TM = SV.concat([
   'Wishing Stone',
 ]);
 
+const PUBDOM = SV.concat([
+  'Espinasite',
+  'Jokerite',
+  'Sligma Ball',
+  'Star Sweet',
+  'Stunfiskite',
+  'Tynarite',
+]);
+
 export const ITEMS = [CHAMPIONS, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV, RBY, BWYB, TH, MH, SV, SV,
-  SV, SV, SV, SV, SV, SV, XY, IF, SV, SV, GLACE, TM]; // NewGenChange
+  SV, SV, SV, SV, SV, SV, XY, IF, SV, SV, GLACE, TM, PUBDOM]; // NewGenChange
 
 export class Items implements I.Items {
   private readonly gen: I.GenerationNum;

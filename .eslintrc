@@ -23,6 +23,7 @@
         "lastAutoStatus": false,
         "startsWith": false,
         "notation": true, // NewGenChange
+		  "SETDEX_PUBDOM": false,
         "SETDEX_CHAMPIONS": false,
 		  "SETDEX_TM": false,
 		  "SETDEX_GLACE": false,
@@ -37,6 +38,7 @@
 		  "SETDEX_DNU": false,
 		  "SETDEX_MH": false,
 		  "SETDEX_TH": false,
+		  "SETDEX_SBS": false,
 		  "SETDEX_BWYB": false,
 		  "SETDEX_JS": false,
         "SETDEX_SV": false,

@@ -19,6 +19,7 @@ import {calculateMEGASR} from './mechanics/megasrevisited';
 import {calculateIF} from './mechanics/ironfist';
 import {calculateGLACE} from './mechanics/glacemons';
 import {calculateTM} from './mechanics/teramax';
+import {calculatePUBDOM} from './mechanics/pubdom';
 
 const MECHANICS = [
   calculateChampions,
@@ -48,7 +49,8 @@ const MECHANICS = [
   calculateSMSSSV, // FE SV
   calculateSMSSSV, // BC D
   calculateGLACE, // Glacemons
-  calculateTM, // Teramax
+  calculateTM, //
+  calculatePUBDOM, // Teramax
 ]; // NewGenChange
 
 export function calculate(

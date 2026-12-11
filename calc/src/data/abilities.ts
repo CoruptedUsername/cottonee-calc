@@ -1390,8 +1390,41 @@ const TM = SV.concat([
   '',
 ]);
 
+// Public Domain
+const PUBDOM = SV.concat([
+  'Cooling System',
+  'Crazy Smoke',
+  'Deja Vu',
+  'Delayed Punchline',
+  'Divine Right',
+  'Energize',
+  'Frost Bell',
+  'Good as Mold',
+  'Human Sacrifice',
+  'ice cube\'s my dad?!?!',
+  'Intoxicate',
+  'Ligma',
+  'Ligma Aura',
+  'Mac Tonight',
+  'Magic Worms',
+  'Man',
+  'Plunder',
+  'Protosandthesis',
+  'Punch Drunk',
+  'Punishing Pierce',
+  'Retain Spice',
+  'Ruler\'s Coronation',
+  'Shining Moon',
+  'Snail Fever',
+  'Star Guard',
+  'Starfall',
+  'Starwalker',
+  'The Original',
+  'UTAU',
+]);
+
 export const ABILITIES = [CHAMPIONS, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV, RBY, BWYB, TH, MH, SV,
-  TS, PM, SV, SV, SV, FEVGC, SV, MEGASR, IF, FESV, SV, GLACE, TM]; // NewGenChange
+  TS, PM, SV, SV, SV, FEVGC, SV, MEGASR, IF, FESV, SV, GLACE, TM, PUBDOM]; // NewGenChange
 
 export class Abilities implements I.Abilities {
   private readonly gen: I.GenerationNum;

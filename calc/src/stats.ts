@@ -28,10 +28,11 @@ const FESV: StatID[] = GSC;
 const BCD: StatID[] = GSC;
 const GLACE: StatID[] = GSC;
 const TM: StatID[] = GSC;
+const PUBDOM: StatID[] = GSC;
 
 export const STATS: Array<Array<StatID | 'spc'> | StatID[]> =
   [[], RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV, JS, BWYB, TH, MH, SBS, TS, PM, DNU,
-    BCA, BCC, FEVGC, MMM4, MEGASR, IF, FESV, BCD, GLACE, TM]; // NewGenChange
+    BCA, BCC, FEVGC, MMM4, MEGASR, IF, FESV, BCD, GLACE, TM, PUBDOM]; // NewGenChange
 
 type HPTypeName = Exclude<TypeName, 'Normal' | 'Fairy' | 'Stellar' | '???'>;
 

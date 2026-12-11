@@ -55,8 +55,6 @@ var SETDEX_DNU = {
 		"OU Wish Passer": {"level":100,"ability":"Cute Charm","item":"Eviolite","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"ivs":{"at":0},"moves":["Seismic Toss","Teleport","Wish","Protect"]}
 	},
 	"Kirlia": {
-		"OU Offensive Encore": {"level":100,"ability":"Synchronize","item":"Eviolite","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Psychic","Mystical Fire","Thunderbolt","Encore"]},
-		"OU Choice Scarf": {"level":100,"ability":"Synchronize","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"ivs":{"at":0},"moves":["Psychic","Mystical Fire","Alluring Voice","Trick"]},
 		"DNUVGC Mental Herb": {"level":50,"ability":"Telepathy","item":"Mental Herb","nature":"Quiet","evs":{"hp":252,"sa":252,"sd":4},"ivs":{"at":0},"moves":["Trick Room","Dazzling Gleam","Psyshock","Protect"]},
 		"DNUVGC Choice Specs": {"level":50,"ability":"Telepathy","item":"Choice Specs","nature":"Modest","evs":{"hp":252,"sa":252,"sd":4},"ivs":{"at":0},"moves":["Psyshock","Draining Kiss","Dazzling Gleam","Mystical Fire"]}
 	},

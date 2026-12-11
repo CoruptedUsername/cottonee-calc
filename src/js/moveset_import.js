@@ -241,6 +241,7 @@ function addToDex(poke) {
 		if (GEN2RANDOMBATTLE[poke.name] == undefined) GEN2RANDOMBATTLE[poke.name] = {};
 		if (GEN1RANDOMBATTLE[poke.name] == undefined) GEN1RANDOMBATTLE[poke.name] = {};
 	} else { // NewGenChange
+		if (SETDEX_PUBDOM[poke.name] == undefined) SETDEX_PUBDOM[poke.name] = {};
 		if (SETDEX_TM[poke.name] == undefined) SETDEX_TM[poke.name] = {};
 		if (SETDEX_GLACE[poke.name] == undefined) SETDEX_GLACE[poke.name] = {};
 		if (SETDEX_BCD[poke.name] == undefined) SETDEX_BCD[poke.name] = {};
@@ -253,6 +254,7 @@ function addToDex(poke) {
 		if (SETDEX_DNU[poke.name] == undefined) SETDEX_DNU[poke.name] = {};
 		if (SETDEX_PM[poke.name] == undefined) SETDEX_PM[poke.name] = {};
 		if (SETDEX_MH[poke.name] == undefined) SETDEX_MH[poke.name] = {};
+		if (SETDEX_SBS[poke.name] == undefined) SETDEX_SBS[poke.name] = {};
 		if (SETDEX_TH[poke.name] == undefined) SETDEX_TH[poke.name] = {};
 		if (SETDEX_BWYB[poke.name] == undefined) SETDEX_BWYB[poke.name] = {};
 		if (SETDEX_JS[poke.name] == undefined) SETDEX_JS[poke.name] = {};
@@ -308,6 +310,8 @@ function addToDex(poke) {
 function updateDex(customsets) {
 	for (var pokemon in customsets) {
 		for (var moveset in customsets[pokemon]) { // NewGenChange
+			if (!SETDEX_PUBDOM[pokemon]) SETDEX_PUBDOM[pokemon] = {};
+			SETDEX_PUBDOM[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_TM[pokemon]) SETDEX_TM[pokemon] = {};
 			SETDEX_TM[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_GLACE[pokemon]) SETDEX_GLACE[pokemon] = {};
@@ -332,6 +336,8 @@ function updateDex(customsets) {
 			SETDEX_PM[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_MH[pokemon]) SETDEX_MH[pokemon] = {};
 			SETDEX_MH[pokemon][moveset] = customsets[pokemon][moveset];
+			if (!SETDEX_SBS[pokemon]) SETDEX_SBS[pokemon] = {};
+			SETDEX_SBS[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_TH[pokemon]) SETDEX_TH[pokemon] = {};
 			SETDEX_TH[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_BWYB[pokemon]) SETDEX_BWYB[pokemon] = {};

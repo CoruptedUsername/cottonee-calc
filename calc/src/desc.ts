@@ -7,6 +7,7 @@ import {calculateIF} from './mechanics/ironfist';
 import {error} from './util';
 // NOTE: This needs to come last to simplify bundling
 import {isGrounded} from './mechanics/util';
+import {calculatePUBDOM} from "./mechanics/pubdom";
 
 export interface RawDesc {
   HPEVs?: string;
@@ -81,12 +82,16 @@ export interface RawDesc {
   hasSelfHitDamage?: Damage;
   numTrumps?: number;
   pp?: number;
+  darkAura?: boolean;
+  fairyAura?: boolean;
+  ligmaAura?: boolean;
 }
 
 function isImmuneToIndirect(source: Pokemon, field: Field): boolean {
   return source.hasAbility('Magic Guard') ||
     (source.hasAbility('Magic Sticks') && source.gen.num === 20) ||
-    (source.hasAbility('Gentei\'s Protection') && field.isTrickRoom);
+    (source.hasAbility('Gentei\'s Protection') && field.isTrickRoom) ||
+    (source.hasAbility('Star Guard') && field.hasWeather('Meteor'));
 }
 
 function isImmuneToHazards(source: Pokemon, field: Field): boolean {
@@ -100,6 +105,10 @@ function isImmuneToRocks(source: Pokemon, field: Field): boolean {
   return isImmuneToHazards(source, field) || source.hasAbility('Mountaineer') ||
     (source.hasAbility('Plow') && source.gen.num === 13) ||
     (source.hasAbility('Earth Eater') && source.gen.num === 22);
+}
+
+function isImmuneToLabubu(source: Pokemon, field: Field): boolean {
+  return isImmuneToHazards(source, field) || source.hasType('Normal');
 }
 
 function isImmuneToSpikes(source: Pokemon, field: Field): boolean {
@@ -122,7 +131,8 @@ function isImmuneToSand(source: Pokemon, field: Field): boolean {
     (source.hasAbility('Dust Devil', 'Sand Cloak', 'Tempest Force', 'Tempest Energy') &&
       source.gen.num === 13) ||
     (source.hasAbility('Desert Shot', 'Oasis Lunch', 'Sharpshooter', 'Soulstone', 'Tectonic Power',
-      'Tundra Rush', 'Tundra Veil') && source.gen.num === 20);
+      'Tundra Rush', 'Tundra Veil') && source.gen.num === 20) ||
+    (source.hasAbility('Protosandthesis') && source.gen.num === 28);
 }
 
 function isImmuneToHail(source: Pokemon, field: Field): boolean {
@@ -157,7 +167,31 @@ export function display(
   notation = '%',
   err = true
 ) {
-  const [min, max] = damageRange(damage);
+  let chosenDamage = damage;
+  if (gen.num === 28 && move.named('Blunderblast')) {
+    const altBlunderblast = move.clone();
+    altBlunderblast.type = (() => {
+      switch (attacker.item) {
+      case ('Douse Drive'):
+        return 'Water';
+      case ('Shock Drive'):
+        return 'Electric';
+      case ('Burn Drive'):
+        return 'Fire';
+      case ('Chill Drive'):
+        return 'Ice';
+      default:
+        return 'Bug';
+      }
+    })();
+    const altDamage = calculatePUBDOM(gen, attacker, defender, altBlunderblast, field).damage;
+    if (altDamage > damage) {
+      chosenDamage = altDamage;
+      rawDesc.moveType = altBlunderblast.type;
+      rawDesc.attackerItem = attacker.item;
+    }
+  }
+  const [min, max] = damageRange(chosenDamage);
 
   const minDisplay = toDisplay(notation, min, defender.maxHP());
   const maxDisplay = toDisplay(notation, max, defender.maxHP());
@@ -181,7 +215,29 @@ export function displayMove(
   notation = '%',
   field: Field
 ) {
-  const [min, max] = damageRange(damage);
+  let chosenDamage = damage;
+  if (gen.num === 28 && move.named('Blunderblast')) {
+    const altBlunderblast = move.clone();
+    altBlunderblast.type = (() => {
+      switch (attacker.item) {
+      case ('Douse Drive'):
+        return 'Water';
+      case ('Shock Drive'):
+        return 'Electric';
+      case ('Burn Drive'):
+        return 'Fire';
+      case ('Chill Drive'):
+        return 'Ice';
+      default:
+        return 'Bug';
+      }
+    })();
+    const altDamage = calculatePUBDOM(gen, attacker, defender, altBlunderblast, field).damage;
+    if (altDamage > damage) {
+      chosenDamage = altDamage;
+    }
+  }
+  const [min, max] = damageRange(chosenDamage);
 
   const minDisplay = toDisplay(notation, min, defender.maxHP());
   const maxDisplay = toDisplay(notation, max, defender.maxHP());
@@ -699,13 +755,27 @@ export function getHazards(gen: Generation, defender: Pokemon, field: Field) {
       defender.teraType && defender.teraType !== 'Stellar'
         ? rockType.effectiveness[defender.teraType]!
         : rockType.effectiveness[defender.types[0]]! *
-          (defender.types[1] ? rockType.effectiveness[defender.types[1]]! : 1);
+          (defender.types[1] ? rockType.effectiveness[defender.types[1]]! : 1) *
+          (defender.types[2] ? rockType.effectiveness[defender.types[2]]! : 1) *
+          (defender.types[3] ? rockType.effectiveness[defender.types[3]]! : 1);
     if (defender.hasAbility('Fervent Scales', 'Dragon\'s Gale')) {
       damage += Math.floor((effectiveness * defender.maxHP()) / 16);
     } else {
       damage += Math.floor((effectiveness * defender.maxHP()) / 8);
     }
     texts.push('Stealth Rock');
+  }
+  if (defenderSide.is24kLabubu && !isImmuneToLabubu(defender, field)) {
+    const ghostType = gen.types.get('ghost' as ID)!;
+    const effectiveness =
+      defender.teraType && defender.teraType !== 'Stellar'
+        ? ghostType.effectiveness[defender.teraType]!
+        : ghostType.effectiveness[defender.types[0]]! *
+        (defender.types[1] ? ghostType.effectiveness[defender.types[1]]! : 1) *
+        (defender.types[2] ? ghostType.effectiveness[defender.types[2]]! : 1) *
+        (defender.types[3] ? ghostType.effectiveness[defender.types[3]]! : 1);
+    damage += Math.floor((effectiveness * defender.maxHP()) / 8);
+    texts.push('24 Karat Labubu');
   }
   if (defenderSide.steelsurge && !isImmuneToHazards(defender, field)) {
     const steelType = gen.types.get('steel' as ID)!;
@@ -852,6 +922,14 @@ function getEndOfTurn(
     } else if (defender.hasAbility('Ghoul Gobbler')) {
       damage += Math.floor(defender.maxHP() / 8);
       texts.push('zombie healing');
+    }
+  } else if (field.hasWeather('Meteor')) {
+    if (defender.hasAbility('Mac Tonight')) {
+      damage += Math.floor((defender.maxHP()) / 8);
+      texts.push('Mac Tonight recovery');
+    } else if (defender.hasAbility('Shining Moon')) {
+      damage += Math.floor((defender.maxHP()) / 16);
+      texts.push('Shining Moon recovery');
     }
   }
 
@@ -1492,11 +1570,22 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
       output += ' in ' + 'a Graveyard';
     } else if (description.weather === 'Acid') {
       output += ' in ' + 'Acid Rain';
+    } else if (description.weather === 'Meteor') {
+      output += ' in a Meteor Swarm';
     } else {
       output += ' in ' + description.weather;
     }
   } else if (description.terrain) {
     output += ' in ' + description.terrain + ' Terrain';
+  }
+  if (description.darkAura) {
+    output += ' with a Dark Aura';
+  }
+  if (description.fairyAura) {
+    output += ' with a Fairy Aura';
+  }
+  if (description.ligmaAura) {
+    output += ' with a Ligma Aura';
   }
   if (description.isReflect) {
     output += ' through Reflect';

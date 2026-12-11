@@ -35,7 +35,9 @@ export function isGrounded(pokemon: Pokemon, field: Field) {
       !pokemon.hasItem('Air Balloon')));
 }
 
-export function getModifiedStat(stat: number, mod: number, gen?: Generation) {
+export function getModifiedStat(stat: number, mod: number, gen?: Generation,
+  isMeteorShower?: boolean) {
+  mod = mod < 0 && isMeteorShower ? 0 : mod;
   if (gen && [1, 2, 10].includes(gen.num)) {
     if (mod >= 0) {
       const pastGenBoostTable = [1, 1.5, 2, 2.5, 3, 3.5, 4];
@@ -93,7 +95,8 @@ export function computeFinalStats(
         }
         pokemon.stats.spe = getFinalSpeed(gen, pokemon, field, side, opp, oppSide);
       } else {
-        pokemon.stats[stat] = getModifiedStat(pokemon.rawStats[stat]!, pokemon.boosts[stat]!, gen);
+        pokemon.stats[stat] = getModifiedStat(pokemon.rawStats[stat]!, pokemon.boosts[stat]!, gen,
+          field.hasWeather('Meteor'));
       }
     }
   }
@@ -103,7 +106,8 @@ export function getFinalSpeed(gen: Generation, pokemon: Pokemon, field: Field, s
   opp?: Pokemon, oppSide?: Side) {
   const weather = field.weather || '';
   const terrain = field.terrain;
-  let speed = getModifiedStat(pokemon.rawStats.spe, pokemon.boosts.spe, gen);
+  let speed = getModifiedStat(pokemon.rawStats.spe, pokemon.boosts.spe, gen,
+    field.hasWeather('Meteor'));
   const speedMods = [];
 
   if (side.isTailwind) speedMods.push(8192);
@@ -123,7 +127,8 @@ export function getFinalSpeed(gen: Generation, pokemon: Pokemon, field: Field, s
       (pokemon.hasAbility('Surge Surfer') && terrain === 'Electric') ||
       (pokemon.hasAbility('Monster Mash') && weather === 'Grave') ||
       (pokemon.hasAbility('Toxic Wisdom') && weather === 'Acid') ||
-      (pokemon.hasAbility('awesomeability') && (weather || terrain))
+      (pokemon.hasAbility('awesomeability') && (weather || terrain)) ||
+      (pokemon.hasAbility('Starwalker') && weather === 'Meteor')
   ) {
     if (gen.num === 11) {
       speedMods.push(6144);
@@ -317,6 +322,8 @@ export function getMoveEffectiveness(
     return 0;
   } else if (move.named('Nihil Light') && type === 'Fairy') {
     return 1;
+  } else if (move.named('Bad Apple!!') && type === 'Fairy') {
+    return 2;
   } else {
     let effectiveness = gen.types.get(toID(move.type))!.effectiveness[type]!;
     if (effectiveness === 0 && isRingTarget) {
@@ -644,7 +651,8 @@ export function checkMultihitBoost(
     // this goes far beyond what we care to implement (especially once Gluttony is considered) now
   } else if (move.named('Power-Up Punch')) {
     attacker.boosts.atk = Math.min(attacker.boosts.atk + 1, 6);
-    attacker.stats.atk = getModifiedStat(attacker.rawStats.atk, attacker.boosts.atk, gen);
+    attacker.stats.atk = getModifiedStat(attacker.rawStats.atk, attacker.boosts.atk, gen,
+      field.hasWeather('Meteor'));
   }
 
   const atkSimple = attacker.hasAbility('Simple') ? 2 : 1;
@@ -672,7 +680,7 @@ export function checkMultihitBoost(
       if (defSimple === 2) desc.defenderAbility = defender.ability;
       defender.stats[defStat] = getModifiedStat(defender.rawStats[defStat],
         defender.boosts[defStat],
-        gen);
+        gen, field.hasWeather('Meteor'));
       desc.defenderItem = defender.item;
       defenderUsedItem = true;
     }
@@ -690,7 +698,8 @@ export function checkMultihitBoost(
       desc.attackerAbility = attacker.ability;
     } else {
       defender.boosts.def = Math.min(defender.boosts.def + 1, 6);
-      defender.stats.def = getModifiedStat(defender.rawStats.def, defender.boosts.def, gen);
+      defender.stats.def = getModifiedStat(defender.rawStats.def, defender.boosts.def, gen,
+        field.hasWeather('Meteor'));
       desc.defenderAbility = defender.ability;
     }
   } else if (defender.hasAbility('Water Compaction') && move.hasType('Water')) {
@@ -698,7 +707,8 @@ export function checkMultihitBoost(
       desc.attackerAbility = attacker.ability;
     } else {
       defender.boosts.def = Math.min(defender.boosts.def + 2, 6);
-      defender.stats.def = getModifiedStat(defender.rawStats.def, defender.boosts.def, gen);
+      defender.stats.def = getModifiedStat(defender.rawStats.def, defender.boosts.def, gen,
+        field.hasWeather('Meteor'));
       desc.defenderAbility = defender.ability;
     }
   } else if (defender.hasAbility('Weak Armor')) {
@@ -710,7 +720,8 @@ export function checkMultihitBoost(
         defenderUsedItem = true;
       } else {
         defender.boosts.def = Math.max(defender.boosts.def - 1, -6);
-        defender.stats.def = getModifiedStat(defender.rawStats.def, defender.boosts.def, gen);
+        defender.stats.def = getModifiedStat(defender.rawStats.def, defender.boosts.def, gen,
+          field.hasWeather('Meteor'));
       }
       desc.defenderAbility = defender.ability;
     }
@@ -741,7 +752,8 @@ export function checkMultihitBoost(
       }
 
       attacker.boosts[stat] = boosts;
-      attacker.stats[stat] = getModifiedStat(attacker.rawStats[stat], defender.boosts[stat], gen);
+      attacker.stats[stat] = getModifiedStat(attacker.rawStats[stat], defender.boosts[stat], gen,
+        field.hasWeather('Meteor'));
     }
   }
 
