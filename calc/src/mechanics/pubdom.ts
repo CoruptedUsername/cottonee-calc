@@ -945,6 +945,10 @@ export function calculateBasePowerPUBDOM(
       attacker.hasItem('Utility Umbrella') && !isMegaSol) basePower = move.bp;
     desc.moveBP = basePower;
     break;
+  case 'Sovereign Blade':
+    basePower = move.bp + 40 * (move.timesForged || 0);
+    desc.moveBP = basePower;
+    break;
   case 'Over Ray':
     basePower = move.bp * (field.hasWeather('Sun', 'Meteor') ? 1.5 : 1);
     if (field.hasWeather('Sun', 'Meteor')) {
@@ -1824,6 +1828,20 @@ export function calculateFinalModsPUBDOM(
   if (!attacker.hasType(move.type) && defender.hasAbility('Crazy Smoke')) {
     finalMods.push(3276);
     desc.defenderAbility = defender.ability;
+  }
+  if (attacker.hasAbility('The Original')) {
+    console.log(attacker.types);
+    for (const type of attacker.types) {
+      console.log('Checking ' + type);
+      // @ts-ignore
+      if (defender.hasType(type) && type !== '???' && type !== '') {
+        console.log('Has Type');
+        finalMods.push(5325);
+        desc.attackerAbility = attacker.ability;
+        break;
+      }
+      console.log('Doesn\'t have type');
+    }
   }
 
   if (field.defenderSide.isReflect && move.category === 'Physical' &&

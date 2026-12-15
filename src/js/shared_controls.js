@@ -940,6 +940,15 @@ $(".move-selector").change(function () {
 		moveGroupObj.children(".pp-counter").val(0);
 		moveGroupObj.children(".pp-counter").hide();
 	}
+	if (moveName === 'Sovereign Blade' && gen === 28) {
+		moveGroupObj.children(".times-forged").val(0);
+		moveGroupObj.children(".times-forged").show();
+		console.log("Sovereign Blade on");
+	} else {
+		console.log("Sovereign Blade off");
+		moveGroupObj.children(".times-forged").val(0);
+		moveGroupObj.children(".times-forged").hide();
+	}
 	if (moveName === 'Necromancy' && gen === 23) {
 		moveGroupObj.children(".moveAlliesFainted").show();
 	} else {
@@ -1699,6 +1708,7 @@ function getMoveDetails(moveInfo, opts) {
 	var timesUsed = +moveInfo.find(".move-times").val();
 	var timesUsedWithMetronome = moveInfo.find(".metronome").is(':visible') ? +moveInfo.find(".metronome").val() : 1;
 	var ppLeft = +moveInfo.find(".pp-counter").val();
+	var timesForged = +moveInfo.find(".times-forged").val();
 	var moveAlliesFainted = +moveInfo.find(".moveAlliesFainted").val();
 	var numTrumps = +moveInfo.find(".num-trumps").val();
 	var overrides = {
@@ -1721,7 +1731,7 @@ function getMoveDetails(moveInfo, opts) {
 		ability: opts.ability, item: opts.item, useZ: isZMove, useMax: opts.isDynamaxed, overrideMove: opts.overrideMove,
 		isCrit: isCrit, hits: hits, timesUsed: timesUsed, timesUsedWithMetronome: timesUsedWithMetronome,
 		isStellarFirstUse: isStellarFirstUse, overrides: overrides, ppLeft: ppLeft, alliesFainted: moveAlliesFainted,
-		numTrumps: numTrumps,
+		numTrumps: numTrumps, timesForged: timesForged,
 	});
 }
 

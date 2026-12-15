@@ -40,6 +40,7 @@ export namespace State {
     ppLeft?: number;
     alliesFainted?: number;
     numTrumps?: number;
+    timesForged?: number;
     overrides?: Partial<I.Move>;
   }
 

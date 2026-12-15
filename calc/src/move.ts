@@ -22,6 +22,7 @@ export class Move implements State.Move {
   ppLeft?: number;
   alliesFainted?: number;
   numTrumps?: number;
+  timesForged?: number;
   bp: number;
   type: I.TypeName;
   category: I.MoveCategory;
@@ -116,6 +117,7 @@ export class Move implements State.Move {
       }
       this.timesUsedWithMetronome = options.timesUsedWithMetronome;
       this.ppLeft = options.ppLeft;
+      this.timesForged = options.timesForged;
       this.alliesFainted = options.alliesFainted;
       this.numTrumps = options.numTrumps;
     }
@@ -200,6 +202,7 @@ export class Move implements State.Move {
       timesUsed: this.timesUsed,
       timesUsedWithMetronome: this.timesUsedWithMetronome,
       ppLeft: this.ppLeft,
+      timesForged: this.timesForged,
       alliesFainted: this.alliesFainted,
       numTrumps: this.numTrumps,
       overrides: this.overrides,
