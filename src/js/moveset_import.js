@@ -241,6 +241,7 @@ function addToDex(poke) {
 		if (GEN2RANDOMBATTLE[poke.name] == undefined) GEN2RANDOMBATTLE[poke.name] = {};
 		if (GEN1RANDOMBATTLE[poke.name] == undefined) GEN1RANDOMBATTLE[poke.name] = {};
 	} else { // NewGenChange
+		if (SETDEX_CCVC[poke.name] == undefined) SETDEX_CCVC[poke.name] = {};
 		if (SETDEX_PUBDOM[poke.name] == undefined) SETDEX_PUBDOM[poke.name] = {};
 		if (SETDEX_TM[poke.name] == undefined) SETDEX_TM[poke.name] = {};
 		if (SETDEX_GLACE[poke.name] == undefined) SETDEX_GLACE[poke.name] = {};
@@ -310,6 +311,8 @@ function addToDex(poke) {
 function updateDex(customsets) {
 	for (var pokemon in customsets) {
 		for (var moveset in customsets[pokemon]) { // NewGenChange
+			if (!SETDEX_CCVC[pokemon]) SETDEX_CCVC[pokemon] = {};
+			SETDEX_CCVC[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_PUBDOM[pokemon]) SETDEX_PUBDOM[pokemon] = {};
 			SETDEX_PUBDOM[pokemon][moveset] = customsets[pokemon][moveset];
 			if (!SETDEX_TM[pokemon]) SETDEX_TM[pokemon] = {};

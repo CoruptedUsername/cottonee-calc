@@ -8963,10 +8963,255 @@ const PUBDOM_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     bp: 120,
     category: 'Physical',
     makesContact: true,
-    recoil: [1, 3]
+    recoil: [1, 3],
   },
 };
 const PUBDOM: {[name: string]: MoveData} = extend(true, {}, SV, PUBDOM_PATCH);
+
+const CCVC_PATCH: {[name: string]: DeepPartial<MoveData>} = {
+  Amputator: {
+    bp: 75,
+    type: 'Dark',
+    category: 'Physical',
+    makesContact: true,
+    isSlicing: true,
+    drain: [1, 2],
+  },
+  'Binding Blade': {
+    bp: 100,
+    type: 'Fire',
+    category: 'Physical',
+    makesContact: true,
+    isSlicing: true,
+    drain: [1, 2],
+  },
+  'Biotic Grenade': {
+    bp: 80,
+    type: 'Poison',
+    category: 'Special',
+    isBullet: true,
+    secondaries: true,
+  },
+  'Bubble Swathe': {
+    bp: 85,
+    type: 'Water',
+    category: 'Physical',
+    makesContact: true,
+    secondaries: true,
+  },
+  'Bunny Beam': {
+    bp: 90,
+    type: 'Ice',
+    category: 'Physical',
+    isBullet: true,
+  },
+  'Coral Strike': {
+    bp: 60,
+    type: 'Ice',
+    category: 'Physical',
+  },
+  'Dimensional Cape': {
+    bp: 0,
+    type: 'Dark',
+    category: 'Status',
+  },
+  'Dragon Fang': {
+    bp: 95,
+    type: 'Dragon',
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Engine Blowback': {
+    bp: 90,
+    type: 'Fire',
+    category: 'Special',
+    isWind: true,
+    priority: -6,
+  },
+  'Final Strike': {
+    bp: 130,
+    type: 'Fairy',
+    category: 'Special',
+    self: {
+      boosts: {
+        spa: -2,
+      },
+    },
+  },
+  'Force-A-Nature': {
+    bp: 50,
+    type: 'Flying',
+    category: 'Physical',
+    isBullet: true,
+    multihit: 2,
+  },
+  'Froggy Braves the Wind and Rain': {
+    bp: 180,
+    type: 'Water',
+    category: 'Special',
+  },
+  'Frostbite Breath': {
+    bp: 80,
+    type: 'Ice',
+    category: 'Physical',
+  },
+  'Galaxia Darkness': {
+    bp: 0,
+    type: 'Dark',
+    category: 'Status',
+  },
+  'Gemstone Rush': {
+    bp: 90,
+    type: 'Rock',
+    category: 'Physical',
+    makesContact: true,
+  },
+  'Gloom Breath': {
+    bp: 95,
+    type: 'Dragon',
+    category: 'Special',
+    secondaries: true,
+  },
+  'Gossamer Storm': {
+    bp: 95,
+    type: 'Bug',
+    category: 'Physical',
+    isSlicing: true,
+    secondaries: true,
+  },
+  'Halbird': {
+    bp: 90,
+    type: 'Electric',
+    category: 'Special',
+    isSlicing: true,
+    secondaries: true,
+    overrideDefensiveStat: 'def',
+  },
+  'Infected Dreams': {
+    bp: 60,
+    type: 'Psychic',
+    category: 'Special',
+    secondaries: true,
+  },
+  'Jack Bufala': {
+    bp: 80,
+    type: 'Ice',
+    category: 'Special',
+    secondaries: true,
+  },
+  'Linking Lighthouse Launch': {
+    bp: 175,
+    type: 'Normal',
+    category: 'Special',
+    secondaries: true,
+  },
+  'Mad Milk': {
+    bp: 0,
+    type: 'Normal',
+    category: 'Status',
+  },
+  'Medi-Gun': {
+    bp: 0,
+    type: 'Psychic',
+    category: 'Status',
+  },
+  'Mineralize': {
+    bp: 85,
+    type: 'Rock',
+    category: 'Special',
+  },
+  'Molten Burst': {
+    bp: 50,
+    type: 'Fire',
+    category: 'Physical',
+  },
+  'Nano Boost': {
+    bp: 0,
+    type: 'Poison',
+    category: 'Status',
+  },
+  'Poltergust': {
+    bp: 75,
+    type: 'Flying',
+    category: 'Special',
+    isWind: true,
+    secondaries: true,
+  },
+  'Psych Bomb': {
+    bp: 90,
+    type: 'Normal',
+    category: 'Physical',
+    isBullet: true,
+    target: 'allAdjacentFoes',
+  },
+  'Punishment Time': {
+    bp: 90,
+    type: 'Electric',
+    category: 'Physical',
+    priority: 2,
+    makesContact: true,
+  },
+  'Rude Buster': {
+    bp: 0,
+    type: 'Dragon',
+    category: 'Special',
+    isSlicing: true,
+  },
+  'Shade Mend': {
+    bp: 0,
+    type: 'Ghost',
+    category: 'Status',
+  },
+  'Spear of Gungnir': {
+    bp: 80,
+    type: 'Electric',
+    category: 'Physical',
+    multihit: 2,
+  },
+  'Splat Bomb': {
+    bp: 90,
+    type: 'Poison',
+    category: 'Physical',
+    isBullet: true,
+  },
+  'Stormcaller Song': {
+    bp: 25,
+    type: 'Water',
+    category: 'Special',
+    isSound: true,
+    multihit: [3, 5],
+  },
+  'Stormwing Cyclone': {
+    bp: 140,
+    type: 'Flying',
+    category: 'Physical',
+  },
+  'Sunbeam': {
+    bp: 85,
+    type: 'Fire',
+    category: 'Special',
+    drain: [1, 2],
+  },
+  'Torrential Roar': {
+    bp: 140,
+    type: 'Water',
+    category: 'Physical',
+  },
+  'Ultimate Heal': {
+    bp: 0,
+    type: 'Dragon',
+    category: 'Status',
+  },
+  'Upperdash Arm': {
+    bp: 95,
+    type: 'Fairy',
+    category: 'Physical',
+    makesContact: true,
+    isPunch: true,
+    priority: -3
+  },
+};
+const CCVC: {[name: string]: MoveData} = extend(true, {}, SV, CCVC_PATCH);
 
 for (const j of Object.keys(TM)) {
   const i = TM[j];
@@ -9011,7 +9256,7 @@ for (const j of Object.keys(TM)) {
 delete CHAMPIONS['Freeze-Dry'].secondaries;
 
 export const MOVES = [CHAMPIONS, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV, JS, BWYB, TH, MH, SV,
-  SV, PM, SV, SV, SV, FEVGC, SV, MEGASR, IF, SV, SV, GLACE, TM, PUBDOM]; // New Gen Change
+  SV, PM, SV, SV, SV, FEVGC, SV, MEGASR, IF, SV, SV, GLACE, TM, PUBDOM, CCVC]; // NewGenChange
 
 export class Moves implements I.Moves {
   private readonly gen: I.GenerationNum;

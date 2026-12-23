@@ -187,7 +187,7 @@ export function calculatePUBDOM(
     'Tera Shell', 'Thermal Exchange', 'Thick Fat', 'Unaware',
     'Vital Spirit', 'Volt Absorb', 'Water Absorb', 'Water Bubble',
     'Water Veil', 'Well-Baked Body', 'White Smoke', 'Wind Rider',
-    'Wonder Guard', 'Wonder Skin'
+    'Wonder Guard', 'Wonder Skin', 'Luigi Logic',
   );
 
   const attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');

@@ -37,7 +37,7 @@ function endsWith(string, target) {
 
 var LEGACY_STATS_RBY = ["hp", "at", "df", "sl", "sp"];
 var LEGACY_STATS_GSC = ["hp", "at", "df", "sa", "sd", "sp"];
-var LEGACY_STATS = [LEGACY_STATS_GSC, LEGACY_STATS_RBY, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC]; // NewGenChange
+var LEGACY_STATS = [LEGACY_STATS_GSC, LEGACY_STATS_RBY, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC, LEGACY_STATS_GSC]; // NewGenChange
 var HIDDEN_POWER_REGEX = /Hidden Power (\w*)/;
 
 var CALC_STATUS = {
@@ -449,7 +449,7 @@ $(".ability").bind("keyup change", function () {
 		var move = moves[moveName] || moves['(No Move)'];
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;
-		} else if (['Skill Link', 'Toxic Links'].includes(ability)) {
+		} else if (['Skill Link', 'Toxic Links', 'Pandemonic Feast'].includes(ability)) {
 			moveHits = 5;
 		} else if ($(this).closest(".poke-info").find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
@@ -571,9 +571,6 @@ function autosetQP(pokemon) {
 	var status = pokemon.find(statusType).val();
 	var tailwind = pokemon.find(".tailwind").val();
 
-	console.log(currentWeather);
-	console.log("hi");
-
 	if (!boostedStat || boostedStat === "auto") {
 		if (
 			(item === "Booster Energy") ||
@@ -626,10 +623,7 @@ $("#p1 .ability").bind("keyup change", function () {
 	autosetBiosynthesis($(this).closest(".poke-info"));
 });
 
-console.log(weatherType);
-
 $('input[type="radio"][name*="weather"]').on('change', function() {
-	console.log("hi weather");
 	var allPokemon = $('.poke-info');
 	allPokemon.each(function () {
 		autosetQP($(this));
@@ -639,7 +633,6 @@ $('input[type="radio"][name*="weather"]').on('change', function() {
 var lastManualWeather = "";
 var lastAutoWeather = ["", ""];
 function autosetWeather(ability, i) {
-	console.log("hi weather2");
 
 	if ($('.locked-weather').length) {
 		return;
@@ -718,7 +711,6 @@ function autosetWeather(ability, i) {
 }
 
 $("input[name=" + terrainType + "]").change(function () {
-	console.log("hi terrain");
 	var allPokemon = $('.poke-info');
 	allPokemon.each(function () {
 		autosetQP($(this));
@@ -910,7 +902,7 @@ $(".move-selector").change(function () {
 		var moveHits = 3;
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;
-		} else if (['Skill Link', 'Toxic Links'].includes(pokemon.find('.ability').val())) {
+		} else if (['Skill Link', 'Toxic Links', 'Pandemonic Feast'].includes(pokemon.find('.ability').val())) {
 			moveHits = 5;
 		} else if (pokemon.find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
@@ -943,9 +935,7 @@ $(".move-selector").change(function () {
 	if (moveName === 'Sovereign Blade' && gen === 28) {
 		moveGroupObj.children(".times-forged").val(0);
 		moveGroupObj.children(".times-forged").show();
-		console.log("Sovereign Blade on");
 	} else {
-		console.log("Sovereign Blade off");
 		moveGroupObj.children(".times-forged").val(0);
 		moveGroupObj.children(".times-forged").hide();
 	}
@@ -1014,7 +1004,7 @@ $(".item").change(function () {
 		var move = moves[moveName] || moves['(No Move)'];
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;
-		} else if (['Skill Link', 'Toxic Links'].includes(pokeObj.find(".ability").val())) {
+		} else if (['Skill Link', 'Toxic Links', 'Pandemonic Feast'].includes(pokeObj.find(".ability").val())) {
 			moveHits = 5;
 		} else if (pokeObj.find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
@@ -1030,7 +1020,7 @@ $(".item").change(function () {
 });
 
 function smogonAnalysis(pokemonName) { // NewGenChange
-	var generation = ["champions", "rb", "gs", "rs", "dp", "bw", "xy", "sm", "ss", "sv", "js", "bwyb", "th", "mh", "sbs", "ts", "pm", "dnu", "bca", "bcc", "fevgc", "mmm4", "megasr", "if", "fesv", 'bcd', 'glace', 'tm', 'pubdom'][gen];
+	var generation = ["champions", "rb", "gs", "rs", "dp", "bw", "xy", "sm", "ss", "sv", "js", "bwyb", "th", "mh", "sbs", "ts", "pm", "dnu", "bca", "bcc", "fevgc", "mmm4", "megasr", "if", "fesv", 'bcd', 'glace', 'tm', 'pubdom', 'ccvc'][gen];
 	if (pokemonName === "Aegislash-Shield" || pokemonName === "Aegislash-Both") pokemonName = "Aegislash";
 	return "https://smogon.com/dex/" + generation + "/pokemon/" + pokemonName.toLowerCase() + "/";
 }
@@ -1941,6 +1931,7 @@ var GENERATION = {
 	'26': 26, 'glace': 26,
 	'27': 27, 'tm': 27,
 	'28': 28, 'pubdom': 28,
+	'29': 29, 'ccvc': 29,
 }; // NewGenChange
 
 var SETDEX = [
@@ -1973,6 +1964,7 @@ var SETDEX = [
 	typeof SETDEX_GLACE === 'undefined' ? {} : SETDEX_GLACE,
 	typeof SETDEX_TM === 'undefined' ? {} : SETDEX_TM,
 	typeof SETDEX_PUBDOM === 'undefined' ? {} : SETDEX_PUBDOM,
+	typeof SETDEX_CCVC === 'undefined' ? {} : SETDEX_CCVC,
 ]; // NewGenChange
 
 /*
@@ -2067,6 +2059,7 @@ var RANDDEX = [
 	GEN9RANDSETS, // Glacemons
 	GEN9RANDSETS, // Teramax
 	GEN9RANDSETS, // Public Domain
+	GEN9RANDSETS, // Crossover Chaos
 	{},
 ]; // NewGenChange
 var gen, genWasChanged, notation, pokedex, setdex, randdex, typeChart, moves, abilities, items, calcHP, calcStat, GENERATION;

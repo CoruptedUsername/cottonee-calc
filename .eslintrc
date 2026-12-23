@@ -23,6 +23,7 @@
         "lastAutoStatus": false,
         "startsWith": false,
         "notation": true, // NewGenChange
+		  "SETDEX_CCVC": false,
 		  "SETDEX_PUBDOM": false,
         "SETDEX_CHAMPIONS": false,
 		  "SETDEX_TM": false,

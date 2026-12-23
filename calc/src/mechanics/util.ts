@@ -324,6 +324,8 @@ export function getMoveEffectiveness(
     return 1;
   } else if (move.named('Bad Apple!!') && type === 'Fairy') {
     return 2;
+  } else if (move.named('Splat Bomb') && type === 'Poison') {
+    return 2;
   } else {
     let effectiveness = gen.types.get(toID(move.type))!.effectiveness[type]!;
     if (effectiveness === 0 && isRingTarget) {
@@ -916,7 +918,8 @@ export function getStabMod(pokemon: Pokemon, move: Move, desc: RawDesc) {
   if (pokemon.hasAbility('Conversion-Z')) {
     return stabMod;
   }
-  if (pokemon.hasOriginalType(move.type)) {
+  if (pokemon.hasOriginalType(move.type) ||
+    (move.named('Dragon Fang') && !pokemon.hasOriginalType('Dragon'))) {
     stabMod += 2048;
   } else if (pokemon.hasAbility('Iron Lady')) {
     stabMod += 2048;

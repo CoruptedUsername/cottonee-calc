@@ -892,8 +892,23 @@ const PUBDOM = SV.concat([
   'Tynarite',
 ]);
 
+const CCVC = SV.concat([
+  'Ananium Z',
+  'Bondium Z',
+  'Bowsite',
+  'Corrinium Z',
+  'Imperial Chip',
+  'Metaknightium Z',
+  'Midbusite',
+  'Monokunium Z',
+  'Morianium Z',
+  'Peachite',
+  'Pittite',
+  'Suwakium Z',
+]);
+
 export const ITEMS = [CHAMPIONS, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV, RBY, BWYB, TH, MH, SV, SV,
-  SV, SV, SV, SV, SV, SV, XY, IF, SV, SV, GLACE, TM, PUBDOM]; // NewGenChange
+  SV, SV, SV, SV, SV, SV, XY, IF, SV, SV, GLACE, TM, PUBDOM, CCVC]; // NewGenChange
 
 export class Items implements I.Items {
   private readonly gen: I.GenerationNum;

@@ -236,6 +236,13 @@ export function getZMoveName(moveName: string, moveType: I.TypeName, item?: stri
     if (item === 'Pikashunium Z') return '10,000,000 Volt Thunderbolt';
   }
   if (moveName === 'Triple Arrows' && item === 'Zeldanium Z') return 'Arrows of Light';
+  if (moveName === 'Muddy Water' && item === 'Suwakium Z') return 'Froggy Braves the Wind and Rain';
+  if (moveName === 'Dimensional Cape' && item === 'Metaknightium Z') return 'Galaxia Darkness';
+  if (moveName === 'Tri-Attack' && item === 'Bondium Z') return 'Linking Lighthouse Launch';
+  if (moveName === 'Biotic Grenade' && item === 'Ananium Z') return 'Nano Boost';
+  if (moveName === 'Punishment Time' && item === 'Monokumium Z') return 'Spear of Gungnir';
+  if (moveName === 'Brave Bird' && item === 'Morianium Z') return 'Stormwing Cyclone';
+  if (moveName === 'Liquidation' && item === 'Corrinium Z') return 'Torrential Roar';
   return ZMOVES_TYPING[moveType]!;
 }
 

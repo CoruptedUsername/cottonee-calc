@@ -20,6 +20,7 @@ import {calculateIF} from './mechanics/ironfist';
 import {calculateGLACE} from './mechanics/glacemons';
 import {calculateTM} from './mechanics/teramax';
 import {calculatePUBDOM} from './mechanics/pubdom';
+import {calculateCCVC} from './mechanics/ccvc';
 
 const MECHANICS = [
   calculateChampions,
@@ -51,6 +52,7 @@ const MECHANICS = [
   calculateGLACE, // Glacemons
   calculateTM, //
   calculatePUBDOM, // Teramax
+  calculateCCVC,
 ]; // NewGenChange
 
 export function calculate(

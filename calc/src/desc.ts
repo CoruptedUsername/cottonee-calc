@@ -311,6 +311,12 @@ export function getRecovery(
     recovery[0] = recovery[1] = average - attacker.curHP();
   }
 
+  if (attacker.hasAbility('Blood-Fueled') && move.flags.contact) {
+    const heal = Math.max(attacker.maxHP(), Math.floor(9 * attacker.curHP() / 8)) -
+      attacker.curHP();
+    recovery[0] = recovery[1] = heal;
+  }
+
   if (move.drain) {
     // Parental Bond counts as multiple heals for drain moves, but not for Shell Bell
     // Currently no drain moves are multihit, however this covers for it.
@@ -758,7 +764,7 @@ export function getHazards(gen: Generation, defender: Pokemon, field: Field) {
           (defender.types[1] ? rockType.effectiveness[defender.types[1]]! : 1) *
           (defender.types[2] ? rockType.effectiveness[defender.types[2]]! : 1) *
           (defender.types[3] ? rockType.effectiveness[defender.types[3]]! : 1);
-    if (defender.hasAbility('Fervent Scales', 'Dragon\'s Gale')) {
+    if (defender.hasAbility('Fervent Scales', 'Dragon\'s Gale', 'Stormwing Matriarch')) {
       damage += Math.floor((effectiveness * defender.maxHP()) / 16);
     } else {
       damage += Math.floor((effectiveness * defender.maxHP()) / 8);
